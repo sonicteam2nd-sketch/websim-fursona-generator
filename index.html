@@ -256,6 +256,7 @@ input:checked + .slider:before {
         <option value="young">Young (18-25)</option>
         <option value="adult">Adult (26-35)</option>
         <option value="mature">Mature (36-50)</option>
+        <option value="ancient">Old as crap (51-150)</option>
         <option value="all">Any Age</option>
       </select>
     </div>
@@ -368,8 +369,10 @@ function getAgeRange() {
       return [26, 35];
     case 'mature':
       return [36, 50];
+    case 'ancient':
+      return [51, 150];
     default:
-      return [13, 50];
+      return [13, 150];
   }
 }
 function generateRandomColor(scheme) {
