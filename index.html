@@ -160,6 +160,7 @@ input:checked + .slider:before {
         <option value="all">All Species</option>
         <option value="mammals">Mammals Only</option>
         <option value="reptiles">Reptiles Only</option>
+        <option value="insects">Insects Only</option>
         <option value="mythical">Mythical Only</option>
       </select>
     </div>
@@ -177,6 +178,13 @@ input:checked + .slider:before {
       <label>Binary Genders Only:</label>
       <label class="switch">
         <input type="checkbox" id="binaryGenderToggle">
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="preference-group">
+      <label>Allow Hybrids:</label>
+      <label class="switch">
+        <input type="checkbox" id="hybridToggle">
         <span class="slider"></span>
       </label>
     </div>
@@ -204,6 +212,8 @@ const speciesByGroup = {
     "Raccoon", "Red Panda", "Arctic Fox", "Lynx", "Hyena", "Otter", "Fennec Fox"],
   reptiles: ["Snake", "Gecko", "Bearded Dragon", "Monitor Lizard", "Iguana", 
     "Chameleon", "Komodo Dragon", "Skink", "Turtle", "Crocodile", "Alligator"],
+  insects: ["Butterfly", "Moth", "Mantis", "Beetle", "Dragonfly", "Bee", 
+    "Ant", "Grasshopper", "Firefly", "Cricket", "Ladybug", "Spider"],
   mythical: ["Dragon", "Protogen", "Dutch Angel Dragon", "Sergal", "Wyvern", 
     "Eastern Dragon", "Basilisk", "Hydra"]
 };
@@ -227,9 +237,15 @@ const funFacts = [
 function getSpeciesList() {
   const groupSelection = document.getElementById('speciesGroup').value;
   if (groupSelection === 'all') {
-    return [...speciesByGroup.mammals, ...speciesByGroup.reptiles, ...speciesByGroup.mythical];
+    return [...speciesByGroup.mammals, ...speciesByGroup.reptiles, ...speciesByGroup.insects, ...speciesByGroup.mythical];
   }
   return speciesByGroup[groupSelection] || [];
+}
+
+function generateHybridSpecies(availableSpecies) {
+  const species1 = availableSpecies[Math.floor(Math.random() * availableSpecies.length)];
+  const species2 = availableSpecies[Math.floor(Math.random() * availableSpecies.length)];
+  return species1 === species2 ? species1 : `${species1}-${species2} Hybrid`;
 }
 
 function getAgeRange() {
@@ -260,7 +276,10 @@ function generateColorPalette() {
 
 function generateFursona() {
   const availableSpecies = getSpeciesList();
-  const chosenSpecies = availableSpecies[Math.floor(Math.random() * availableSpecies.length)];
+  const allowHybrids = document.getElementById('hybridToggle').checked;
+  const chosenSpecies = allowHybrids && Math.random() > 0.5 ? 
+    generateHybridSpecies(availableSpecies) : 
+    availableSpecies[Math.floor(Math.random() * availableSpecies.length)];
   
   const [minAge, maxAge] = getAgeRange();
   const age = Math.floor(Math.random() * (maxAge - minAge + 1)) + minAge;
