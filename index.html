@@ -91,11 +91,56 @@ select {
   margin: 0 5px;
 }
 
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 34px;
+  margin-left: 10px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: .4s;
+  border-radius: 34px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 26px;
+  width: 26px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: var(--primary);
+}
+
+input:checked + .slider:before {
+  transform: translateX(26px);
+}
+
 @keyframes bounce {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-10px); }
 }
-
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
 </head>
@@ -105,7 +150,7 @@ select {
     <path fill="var(--primary)" d="M50 25c-8 0-15 7-15 15s7 15 15 15 15-7 15-15-7-15-15-15zM25 40c-6 0-10 4-10 10s4 10 10 10 10-4 10-10-4-10-10-10zM75 40c-6 0-10 4-10 10s4 10 10 10 10-4 10-10-4-10-10-10zM35 65c-6 0-10 4-10 10s4 10 10 10 10-4 10-10-4-10-10-10zM65 65c-6 0-10 4-10 10s4 10 10 10 10-4 10-10-4-10-10-10z"/>
   </svg>
   
-  <h1> Fursona Generator </h1>
+  <h1>Fursona Generator</h1>
   
   <div class="preferences">
     <h3>Preferences</h3>
@@ -127,6 +172,13 @@ select {
         <option value="mature">Mature (36-50)</option>
         <option value="all">Any Age</option>
       </select>
+    </div>
+    <div class="preference-group">
+      <label>Binary Genders Only:</label>
+      <label class="switch">
+        <input type="checkbox" id="binaryGenderToggle">
+        <span class="slider"></span>
+      </label>
     </div>
   </div>
 
@@ -156,7 +208,8 @@ const speciesByGroup = {
     "Eastern Dragon", "Basilisk", "Hydra"]
 };
 
-const genders = [
+const binaryGenders = ["Male", "Female"];
+const allGenders = [
   "Male", "Female", "Non-binary", "Gender-fluid", "Agender", "Demiboy", "Demigirl"
 ];
 
@@ -206,27 +259,26 @@ function generateColorPalette() {
 }
 
 function generateFursona() {
-  // Get species based on preference
   const availableSpecies = getSpeciesList();
   const chosenSpecies = availableSpecies[Math.floor(Math.random() * availableSpecies.length)];
   
-  // Get age based on preference
   const [minAge, maxAge] = getAgeRange();
   const age = Math.floor(Math.random() * (maxAge - minAge + 1)) + minAge;
   
-  // Generate other properties
   const name = names[Math.floor(Math.random() * names.length)];
-  const gender = genders[Math.floor(Math.random() * genders.length)];
+  
+  const usesBinaryGenders = document.getElementById('binaryGenderToggle').checked;
+  const genderPool = usesBinaryGenders ? binaryGenders : allGenders;
+  const gender = genderPool[Math.floor(Math.random() * genderPool.length)];
+  
   const funFact = funFacts[Math.floor(Math.random() * funFacts.length)];
   
-  // Update display
   document.getElementById('name').textContent = `Name: ${name}`;
   document.getElementById('species').textContent = `Species: ${chosenSpecies}`;
   document.getElementById('age').textContent = `Age: ${age}`;
   document.getElementById('gender').textContent = `Gender: ${gender}`;
   document.getElementById('funFact').textContent = `Fun Fact: ${funFact}`;
   
-  // Generate and display color palette
   const palette = generateColorPalette();
   const paletteDiv = document.getElementById('colorPalette');
   paletteDiv.innerHTML = '';
@@ -237,14 +289,12 @@ function generateFursona() {
     paletteDiv.appendChild(swatch);
   });
   
-  // Animate the paw print
   const pawPrint = document.querySelector('.paw-print');
   pawPrint.style.animation = 'none';
-  pawPrint.offsetHeight; // Trigger reflow
+  pawPrint.offsetHeight;
   pawPrint.style.animation = 'bounce 0.5s ease';
 }
 
-// Generate initial fursona on page load
 generateFursona();
 </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
