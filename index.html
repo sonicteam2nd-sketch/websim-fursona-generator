@@ -162,6 +162,7 @@ input:checked + .slider:before {
         <option value="reptiles">Reptiles Only</option>
         <option value="insects">Insects Only</option>
         <option value="mythical">Mythical Only</option>
+        <option value="aquatic">Aquatic Only</option>
       </select>
     </div>
     <div class="preference-group">
@@ -215,7 +216,9 @@ const speciesByGroup = {
   insects: ["Butterfly", "Moth", "Mantis", "Beetle", "Dragonfly", "Bee", 
     "Ant", "Grasshopper", "Firefly", "Cricket", "Ladybug", "Spider"],
   mythical: ["Dragon", "Protogen", "Dutch Angel Dragon", "Sergal", "Wyvern", 
-    "Eastern Dragon", "Basilisk", "Hydra"]
+    "Eastern Dragon", "Basilisk", "Hydra", "Phoenix", "Unicorn", "Kitsune"],
+  aquatic: ["Shark", "Dolphin", "Orca", "Seal", "Sea Otter", "Octopus", 
+    "Manta Ray", "Axolotl", "Sea Dragon", "Narwhal", "Seahorse", "Anglerfish"]
 };
 
 const binaryGenders = ["Male", "Female"];
@@ -237,7 +240,7 @@ const funFacts = [
 function getSpeciesList() {
   const groupSelection = document.getElementById('speciesGroup').value;
   if (groupSelection === 'all') {
-    return [...speciesByGroup.mammals, ...speciesByGroup.reptiles, ...speciesByGroup.insects, ...speciesByGroup.mythical];
+    return Object.values(speciesByGroup).flat();
   }
   return speciesByGroup[groupSelection] || [];
 }
