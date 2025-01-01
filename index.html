@@ -105,7 +105,7 @@ select {
     <path fill="var(--primary)" d="M50 25c-8 0-15 7-15 15s7 15 15 15 15-7 15-15-7-15-15-15zM25 40c-6 0-10 4-10 10s4 10 10 10 10-4 10-10-4-10-10-10zM75 40c-6 0-10 4-10 10s4 10 10 10 10-4 10-10-4-10-10-10zM35 65c-6 0-10 4-10 10s4 10 10 10 10-4 10-10-4-10-10-10zM65 65c-6 0-10 4-10 10s4 10 10 10 10-4 10-10-4-10-10-10z"/>
   </svg>
   
-  <h1>🐾 Fursona Generator 🐾</h1>
+  <h1> Fursona Generator </h1>
   
   <div class="preferences">
     <h3>Preferences</h3>
@@ -121,6 +121,7 @@ select {
     <div class="preference-group">
       <label>Age Range:</label>
       <select id="ageRange">
+        <option value="minor">Minor (13-17)</option>
         <option value="young">Young (18-25)</option>
         <option value="adult">Adult (26-35)</option>
         <option value="mature">Mature (36-50)</option>
@@ -181,10 +182,11 @@ function getSpeciesList() {
 function getAgeRange() {
   const range = document.getElementById('ageRange').value;
   switch(range) {
+    case 'minor': return [13, 17];
     case 'young': return [18, 25];
     case 'adult': return [26, 35];
     case 'mature': return [36, 50];
-    default: return [18, 50];
+    default: return [13, 50];
   }
 }
 
