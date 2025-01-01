@@ -27,12 +27,23 @@ body {
   text-align: center;
 }
 
+.container.evil {
+  background: #1a1a1a;
+  color: #ff0000;
+  box-shadow: 0 10px 30px rgba(255,0,0,0.2);
+}
+
 .fursona-display {
   margin: 20px 0;
   padding: 20px;
   border-radius: 15px;
   background: #fff;
   transition: all 0.3s ease;
+}
+
+.evil .fursona-display {
+  background: #333;
+  border: 1px solid #ff0000;
 }
 
 .color-palette {
@@ -66,10 +77,18 @@ button:hover {
   transform: scale(1.05);
 }
 
+.evil button:not(.evil-mode) {
+  background: #800000;
+}
+
 .paw-print {
   width: 80px;
   height: 80px;
   margin: 20px auto;
+}
+
+.evil .paw-print path {
+  fill: #ff0000;
 }
 
 .preferences {
@@ -77,6 +96,10 @@ button:hover {
   padding: 15px;
   border-radius: 15px;
   margin: 15px 0;
+}
+
+.evil .preferences {
+  background: #2a2a2a;
 }
 
 .preference-group {
@@ -175,6 +198,33 @@ input:checked + .slider:before {
 .pastel span:nth-child(1) { background: #fab1a0; }
 .pastel span:nth-child(2) { background: #ffeaa7; }
 .pastel span:nth-child(3) { background: #55efc4; }
+
+.evil-mode {
+  position: fixed;
+  bottom: 10px;
+  right: 10px;
+  background: black;
+  color: red;
+  font-size: 0.8em;
+  padding: 8px 15px;
+  opacity: 0.3;
+  transition: all 0.3s ease;
+}
+
+.evil-mode:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+@keyframes flame {
+  0% { text-shadow: 0 0 5px #ff0000; }
+  50% { text-shadow: 0 0 15px #ff0000, 0 0 25px #ff4444; }
+  100% { text-shadow: 0 0 5px #ff0000; }
+}
+
+.evil h1 {
+  animation: flame 2s infinite;
+}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&amp;display=swap" rel="stylesheet">
 </head>
@@ -256,9 +306,11 @@ input:checked + .slider:before {
     <p id="funFact">Fun Fact: </p>
   </div>
   <button onclick="generateFursona()">Generate New Fursona!</button>
+  <button class="evil-mode" onclick="toggleEvilMode()">&#x1f47f;</button>
 </div>
 
 <script>const names = ["Luna", "Zephyr", "Atlas", "Nova", "Echo", "Sage", "River", "Sky", "Storm", "Ember", "Aurora", "Jade", "Onyx", "Azure", "Blaze", "Crystal", "Ash", "Raven", "Shadow", "Phoenix", "Willow", "Frost", "Dawn", "Dusk", "Maple", "Rain", "Winter", "Summer", "Autumn", "Spring", "Star", "Cloud", "Flare", "Midnight", "Twilight", "Moon", "Sun", "Comet", "Nebula", "Wind", "Ocean", "Forest", "Mountain", "Meadow", "Spirit", "Dream", "Mist", "Spark"];
+const evilNames = ["Void", "Doom", "Demon", "Satan", "Lucifer", "Crimson", "Malice", "Havoc", "Chaos", "Wrath", "Torment", "Venom", "Plague", "Reaper", "Hellfire"];
 const speciesByGroup = {
   mammals: ["Wolf", "Fox", "Cat", "Lion", "Tiger", "Rabbit", "Deer", "Raccoon", "Red Panda", "Arctic Fox", "Lynx", "Hyena", "Otter", "Fennec Fox", "Fruit Bat", "Vampire Bat", "Flying Fox", "Ghost Bat", "Horseshoe Bat"],
   reptiles: ["Snake", "Gecko", "Bearded Dragon", "Monitor Lizard", "Iguana", "Chameleon", "Komodo Dragon", "Skink", "Turtle", "Crocodile", "Alligator"],
@@ -269,6 +321,7 @@ const speciesByGroup = {
 const binaryGenders = ["Male", "Female"];
 const allGenders = ["Male", "Female", "Non-binary", "Gender-fluid", "Agender", "Demiboy", "Demigirl"];
 const funFacts = ["Can speak to houseplants", "Collects vintage teacups", "Has a secret talent for yodeling", "Makes their own cheese", "Can solve a Rubik's cube underwater", "Knows all the lyrics to every 80s song", "Has never seen their own tail", "Accidentally invented a new type of dance"];
+const evilFacts = ["Enjoys long walks in the void", "Collector of lost souls", "Has a pet demon", "Allergic to holy water", "Can speak in tongues", "Sees into your nightmares", "Favorite food is despair", "Masters degree in chaos"];
 const colorSchemes = {
   warm: {
     hueRange: [0, 60],
@@ -291,6 +344,7 @@ const colorSchemes = {
     lightness: [70, 90]
   }
 };
+let isEvilMode = false;
 function getSpeciesList() {
   const groupSelection = document.getElementById('speciesGroup').value;
   if (groupSelection === 'all') {
@@ -319,6 +373,12 @@ function getAgeRange() {
   }
 }
 function generateRandomColor(scheme) {
+  if (isEvilMode) {
+    const evilHue = Math.random() > 0.5 ? 0 : 300 + Math.floor(Math.random() * 60);
+    const saturation = 70 + Math.floor(Math.random() * 30);
+    const lightness = 20 + Math.floor(Math.random() * 30);
+    return `hsl(${evilHue}, ${saturation}%, ${lightness}%)`;
+  }
   if (!scheme || scheme === 'random') {
     const hue = Math.floor(Math.random() * 360);
     const saturation = 70 + Math.floor(Math.random() * 30);
@@ -346,16 +406,25 @@ function generateFursona() {
   const chosenSpecies = allowHybrids && Math.random() > 0.5 ? generateHybridSpecies(availableSpecies) : availableSpecies[Math.floor(Math.random() * availableSpecies.length)];
   const [minAge, maxAge] = getAgeRange();
   const age = Math.floor(Math.random() * (maxAge - minAge + 1)) + minAge;
-  const name = names[Math.floor(Math.random() * names.length)];
   const usesBinaryGenders = document.getElementById('binaryGenderToggle').checked;
   const genderPool = usesBinaryGenders ? binaryGenders : allGenders;
   const gender = genderPool[Math.floor(Math.random() * genderPool.length)];
-  const funFact = funFacts[Math.floor(Math.random() * funFacts.length)];
-  document.getElementById('name').textContent = `Name: ${name}`;
+  let name;
+  let funFact;
+  if (isEvilMode) {
+    name = evilNames[Math.floor(Math.random() * evilNames.length)];
+    funFact = evilFacts[Math.floor(Math.random() * evilFacts.length)];
+    document.getElementById('name').textContent = `Name: ${name}`;
+    document.getElementById('funFact').textContent = `Evil Fact: ${funFact}`;
+  } else {
+    name = names[Math.floor(Math.random() * names.length)];
+    funFact = funFacts[Math.floor(Math.random() * funFacts.length)];
+    document.getElementById('name').textContent = `Name: ${name}`;
+    document.getElementById('funFact').textContent = `Fun Fact: ${funFact}`;
+  }
   document.getElementById('species').textContent = `Species: ${chosenSpecies}`;
   document.getElementById('age').textContent = `Age: ${age}`;
   document.getElementById('gender').textContent = `Gender: ${gender}`;
-  document.getElementById('funFact').textContent = `Fun Fact: ${funFact}`;
   const palette = generateColorPalette();
   const paletteDiv = document.getElementById('colorPalette');
   paletteDiv.innerHTML = '';
@@ -369,6 +438,16 @@ function generateFursona() {
   pawPrint.style.animation = 'none';
   pawPrint.offsetHeight;
   pawPrint.style.animation = 'bounce 0.5s ease';
+}
+function toggleEvilMode() {
+  isEvilMode = !isEvilMode;
+  const container = document.querySelector('.container');
+  if (isEvilMode) {
+    container.classList.add('evil');
+  } else {
+    container.classList.remove('evil');
+  }
+  generateFursona();
 }
 document.getElementById('colorScheme').addEventListener('change', function (e) {
   const previews = document.querySelectorAll('.scheme-preview');
