@@ -59,6 +59,7 @@ button {
   font-size: 1.2em;
   cursor: pointer;
   transition: transform 0.2s;
+  margin: 5px;
 }
 
 button:hover {
@@ -69,6 +70,25 @@ button:hover {
   width: 80px;
   height: 80px;
   margin: 20px auto;
+}
+
+.preferences {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 15px;
+  margin: 15px 0;
+}
+
+.preference-group {
+  margin: 10px 0;
+  text-align: left;
+}
+
+select {
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid #ddd;
+  margin: 0 5px;
 }
 
 @keyframes bounce {
@@ -86,6 +106,29 @@ button:hover {
   </svg>
   
   <h1>🐾 Fursona Generator 🐾</h1>
+  
+  <div class="preferences">
+    <h3>Preferences</h3>
+    <div class="preference-group">
+      <label>Species Group:</label>
+      <select id="speciesGroup">
+        <option value="all">All Species</option>
+        <option value="mammals">Mammals Only</option>
+        <option value="reptiles">Reptiles Only</option>
+        <option value="mythical">Mythical Only</option>
+      </select>
+    </div>
+    <div class="preference-group">
+      <label>Age Range:</label>
+      <select id="ageRange">
+        <option value="young">Young (18-25)</option>
+        <option value="adult">Adult (26-35)</option>
+        <option value="mature">Mature (36-50)</option>
+        <option value="all">Any Age</option>
+      </select>
+    </div>
+  </div>
+
   <div class="fursona-display">
     <h2 id="name">Name: </h2>
     <p id="species">Species: </p>
@@ -103,11 +146,14 @@ const names = [
   "Storm", "Ember", "Aurora", "Jade", "Onyx", "Azure", "Blaze", "Crystal"
 ];
 
-const species = [
-  "Wolf", "Fox", "Cat", "Dragon", "Lion", "Tiger", "Rabbit", "Deer",
-  "Raccoon", "Red Panda", "Arctic Fox", "Lynx", "Protogen", "Dutch Angel Dragon",
-  "Sergal", "Hyena", "Otter", "Fennec Fox"
-];
+const speciesByGroup = {
+  mammals: ["Wolf", "Fox", "Cat", "Lion", "Tiger", "Rabbit", "Deer",
+    "Raccoon", "Red Panda", "Arctic Fox", "Lynx", "Hyena", "Otter", "Fennec Fox"],
+  reptiles: ["Snake", "Gecko", "Bearded Dragon", "Monitor Lizard", "Iguana", 
+    "Chameleon", "Komodo Dragon", "Skink", "Turtle", "Crocodile", "Alligator"],
+  mythical: ["Dragon", "Protogen", "Dutch Angel Dragon", "Sergal", "Wyvern", 
+    "Eastern Dragon", "Basilisk", "Hydra"]
+};
 
 const genders = [
   "Male", "Female", "Non-binary", "Gender-fluid", "Agender", "Demiboy", "Demigirl"
@@ -123,6 +169,24 @@ const funFacts = [
   "Has never seen their own tail",
   "Accidentally invented a new type of dance"
 ];
+
+function getSpeciesList() {
+  const groupSelection = document.getElementById('speciesGroup').value;
+  if (groupSelection === 'all') {
+    return [...speciesByGroup.mammals, ...speciesByGroup.reptiles, ...speciesByGroup.mythical];
+  }
+  return speciesByGroup[groupSelection] || [];
+}
+
+function getAgeRange() {
+  const range = document.getElementById('ageRange').value;
+  switch(range) {
+    case 'young': return [18, 25];
+    case 'adult': return [26, 35];
+    case 'mature': return [36, 50];
+    default: return [18, 50];
+  }
+}
 
 function generateRandomColor() {
   const hue = Math.floor(Math.random() * 360);
@@ -140,10 +204,16 @@ function generateColorPalette() {
 }
 
 function generateFursona() {
-  // Generate basic info
+  // Get species based on preference
+  const availableSpecies = getSpeciesList();
+  const chosenSpecies = availableSpecies[Math.floor(Math.random() * availableSpecies.length)];
+  
+  // Get age based on preference
+  const [minAge, maxAge] = getAgeRange();
+  const age = Math.floor(Math.random() * (maxAge - minAge + 1)) + minAge;
+  
+  // Generate other properties
   const name = names[Math.floor(Math.random() * names.length)];
-  const chosenSpecies = species[Math.floor(Math.random() * species.length)];
-  const age = Math.floor(Math.random() * 15) + 18; // 18-32 years old
   const gender = genders[Math.floor(Math.random() * genders.length)];
   const funFact = funFacts[Math.floor(Math.random() * funFacts.length)];
   
