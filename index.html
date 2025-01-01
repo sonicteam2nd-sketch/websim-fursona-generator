@@ -141,6 +141,40 @@ input:checked + .slider:before {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-10px); }
 }
+
+.color-scheme-select {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 10px 0;
+}
+
+.scheme-preview {
+  display: flex;
+  gap: 5px;
+}
+
+.scheme-preview span {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+}
+
+.warm span:nth-child(1) { background: #ff6b6b; }
+.warm span:nth-child(2) { background: #ff9f43; }
+.warm span:nth-child(3) { background: #ffd32a; }
+
+.cool span:nth-child(1) { background: #4834d4; }
+.cool span:nth-child(2) { background: #686de0; }
+.cool span:nth-child(3) { background: #22a6b3; }
+
+.earth span:nth-child(1) { background: #6ab04c; }
+.earth span:nth-child(2) { background: #badc58; }
+.earth span:nth-child(3) { background: #f0932b; }
+
+.pastel span:nth-child(1) { background: #fab1a0; }
+.pastel span:nth-child(2) { background: #ffeaa7; }
+.pastel span:nth-child(3) { background: #55efc4; }
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
 </head>
@@ -188,6 +222,28 @@ input:checked + .slider:before {
         <input type="checkbox" id="hybridToggle">
         <span class="slider"></span>
       </label>
+    </div>
+    <div class="preference-group color-scheme-select">
+      <label>Color Scheme:</label>
+      <select id="colorScheme">
+        <option value="random">Random Colors</option>
+        <option value="warm">Warm Colors</option>
+        <option value="cool">Cool Colors</option>
+        <option value="earth">Earth Tones</option>
+        <option value="pastel">Pastel Colors</option>
+      </select>
+      <div class="scheme-preview warm" style="display: none;">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="scheme-preview cool" style="display: none;">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="scheme-preview earth" style="display: none;">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="scheme-preview pastel" style="display: none;">
+        <span></span><span></span><span></span>
+      </div>
     </div>
   </div>
 
@@ -243,6 +299,29 @@ const funFacts = [
   "Accidentally invented a new type of dance"
 ];
 
+const colorSchemes = {
+  warm: {
+    hueRange: [0, 60],
+    saturation: [70, 100],
+    lightness: [40, 70]
+  },
+  cool: {
+    hueRange: [180, 280],
+    saturation: [60, 90],
+    lightness: [40, 70]
+  },
+  earth: {
+    hueRange: [20, 120],
+    saturation: [30, 60],
+    lightness: [40, 60]
+  },
+  pastel: {
+    hueRange: [0, 360],
+    saturation: [40, 60],
+    lightness: [70, 90]
+  }
+};
+
 function getSpeciesList() {
   const groupSelection = document.getElementById('speciesGroup').value;
   if (groupSelection === 'all') {
@@ -268,17 +347,30 @@ function getAgeRange() {
   }
 }
 
-function generateRandomColor() {
-  const hue = Math.floor(Math.random() * 360);
-  const saturation = 70 + Math.floor(Math.random() * 30);
-  const lightness = 40 + Math.floor(Math.random() * 40);
+function generateRandomColor(scheme) {
+  if (!scheme || scheme === 'random') {
+    const hue = Math.floor(Math.random() * 360);
+    const saturation = 70 + Math.floor(Math.random() * 30);
+    const lightness = 40 + Math.floor(Math.random() * 40);
+    return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
+  }
+
+  const schemeConfig = colorSchemes[scheme];
+  const hueRange = schemeConfig.hueRange;
+  const hue = hueRange[0] + Math.floor(Math.random() * (hueRange[1] - hueRange[0]));
+  const saturation = schemeConfig.saturation[0] + 
+    Math.floor(Math.random() * (schemeConfig.saturation[1] - schemeConfig.saturation[0]));
+  const lightness = schemeConfig.lightness[0] + 
+    Math.floor(Math.random() * (schemeConfig.lightness[1] - schemeConfig.lightness[0]));
+  
   return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
 }
 
 function generateColorPalette() {
+  const scheme = document.getElementById('colorScheme').value;
   const palette = [];
   for(let i = 0; i < 3; i++) {
-    palette.push(generateRandomColor());
+    palette.push(generateRandomColor(scheme));
   }
   return palette;
 }
@@ -322,6 +414,15 @@ function generateFursona() {
   pawPrint.offsetHeight;
   pawPrint.style.animation = 'bounce 0.5s ease';
 }
+
+document.getElementById('colorScheme').addEventListener('change', function(e) {
+  const previews = document.querySelectorAll('.scheme-preview');
+  previews.forEach(preview => preview.style.display = 'none');
+  if (e.target.value !== 'random') {
+    const selectedPreview = document.querySelector(`.${e.target.value}`);
+    if (selectedPreview) selectedPreview.style.display = 'flex';
+  }
+});
 
 generateFursona();
 </script>
