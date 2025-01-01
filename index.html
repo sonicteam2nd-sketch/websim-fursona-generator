@@ -88,6 +88,7 @@ button:hover {
   <h1>🐾 Fursona Generator 🐾</h1>
   <div class="fursona-display">
     <h2 id="name">Name: </h2>
+    <p id="species">Species: </p>
     <p id="age">Age: </p>
     <p id="gender">Gender: </p>
     <div class="color-palette" id="colorPalette"></div>
@@ -100,6 +101,12 @@ button:hover {
 const names = [
   "Luna Pawington", "Zephyr Fluffletail", "Atlas Whiskerwind", "Nova Brightfur",
   "Echo Moonwhisper", "Sage Wildpaw", "River Swiftclaw", "Sky Nightwhisker"
+];
+
+const species = [
+  "Wolf", "Fox", "Cat", "Dragon", "Lion", "Tiger", "Rabbit", "Deer",
+  "Raccoon", "Red Panda", "Arctic Fox", "Lynx", "Protogen", "Dutch Angel Dragon",
+  "Sergal", "Hyena", "Otter", "Fennec Fox"
 ];
 
 const genders = [
@@ -135,12 +142,14 @@ function generateColorPalette() {
 function generateFursona() {
   // Generate basic info
   const name = names[Math.floor(Math.random() * names.length)];
+  const chosenSpecies = species[Math.floor(Math.random() * species.length)];
   const age = Math.floor(Math.random() * 15) + 18; // 18-32 years old
   const gender = genders[Math.floor(Math.random() * genders.length)];
   const funFact = funFacts[Math.floor(Math.random() * funFacts.length)];
   
   // Update display
   document.getElementById('name').textContent = `Name: ${name}`;
+  document.getElementById('species').textContent = `Species: ${chosenSpecies}`;
   document.getElementById('age').textContent = `Age: ${age}`;
   document.getElementById('gender').textContent = `Gender: ${gender}`;
   document.getElementById('funFact').textContent = `Fun Fact: ${funFact}`;
