@@ -310,7 +310,9 @@ input:checked + .slider:before {
   <button class="evil-mode" onclick="toggleEvilMode()">&#x1f47f;</button>
 </div>
 
-<script>const names = ["Luna", "Zephyr", "Atlas", "Nova", "Echo", "Sage", "River", "Sky", "Storm", "Ember", "Aurora", "Jade", "Onyx", "Azure", "Blaze", "Crystal", "Ash", "Raven", "Shadow", "Phoenix", "Willow", "Frost", "Dawn", "Dusk", "Maple", "Rain", "Winter", "Summer", "Autumn", "Spring", "Star", "Cloud", "Flare", "Midnight", "Twilight", "Moon", "Sun", "Comet", "Nebula", "Wind", "Ocean", "Forest", "Mountain", "Meadow", "Spirit", "Dream", "Mist", "Spark", "Emma", "Liam", "Olivia", "Noah", "Ava", "Oliver", "Isabella", "William", "Sophia", "James", "Charlotte", "Benjamin", "Mia", "Lucas", "Amelia", "Henry", "Harper", "Theodore", "Evelyn", "Jack", "Abigail", "Alexander", "Emily", "Sebastian", "Elizabeth", "Michael", "Avery", "Daniel", "Sofia", "Matthew", "Ella", "Joseph", "Madison", "Samuel", "Scarlett", "David", "Victoria", "John", "Grace", "Owen", "Chloe", "Dylan", "Camila", "Luke", "Penelope", "Isaac", "Riley", "Nathan", "Layla", "Thomas", "Nora", "Charles", "Zoey", "Caleb", "Hannah", "Joshua", "Lily", "Andrew", "Ellie", "Christopher", "Violet", "Ryan", "Lucy", "Adrian", "Claire", "Christian", "Audrey", "Maverick", "Bella", "Gabriel", "Aurora", "Elijah", "Stella", "Aaron", "Maya", "Adam", "Anna", "Nicholas", "Caroline", "Mason", "Julia", "Ethan", "Savannah", "Leo", "Hazel"];
+<script>const maleNames = ["Liam", "Noah", "Oliver", "William", "James", "Benjamin", "Lucas", "Henry", "Theodore", "Jack", "Alexander", "Sebastian", "Michael", "Daniel", "Matthew", "Joseph", "Samuel", "David", "John", "Owen", "Dylan", "Luke", "Isaac", "Nathan", "Thomas", "Charles", "Caleb", "Joshua", "Andrew", "Christopher", "Ryan", "Adrian", "Christian", "Maverick", "Gabriel", "Elijah", "Aaron", "Adam", "Nicholas", "Mason", "Ethan", "Leo"];
+const femaleNames = ["Emma", "Olivia", "Ava", "Isabella", "Sophia", "Charlotte", "Mia", "Amelia", "Harper", "Evelyn", "Abigail", "Emily", "Elizabeth", "Avery", "Sofia", "Ella", "Madison", "Scarlett", "Victoria", "Grace", "Chloe", "Camila", "Penelope", "Riley", "Layla", "Nora", "Zoey", "Hannah", "Lily", "Ellie", "Violet", "Lucy", "Claire", "Audrey", "Bella", "Aurora", "Stella", "Maya", "Anna", "Caroline", "Julia", "Savannah", "Hazel"];
+const neutralNames = ["Luna", "Zephyr", "Atlas", "Nova", "Echo", "Sage", "River", "Sky", "Storm", "Ember", "Aurora", "Jade", "Onyx", "Azure", "Blaze", "Crystal", "Ash", "Raven", "Shadow", "Phoenix", "Willow", "Frost", "Dawn", "Dusk", "Maple", "Rain", "Winter", "Summer", "Autumn", "Spring", "Star", "Cloud", "Flare", "Midnight", "Twilight", "Moon", "Sun", "Comet", "Nebula", "Wind", "Ocean", "Forest", "Mountain", "Meadow", "Spirit", "Dream", "Mist", "Spark"];
 const evilNames = ["Void", "Doom", "Demon", "Satan", "Lucifer", "Crimson", "Malice", "Havoc", "Chaos", "Wrath", "Torment", "Venom", "Plague", "Reaper", "Hellfire", "Nightmare", "Shadow", "Darkness", "Abyss", "Terror", "Agony", "Despair", "Misery", "Dread", "Blight", "Ruin", "Malefic", "Nether", "Inferno", "Eclipse"];
 const speciesByGroup = {
   mammals: ["Wolf", "Fox", "Cat", "Lion", "Tiger", "Rabbit", "Deer", "Raccoon", "Red Panda", "Arctic Fox", "Lynx", "Hyena", "Otter", "Fennec Fox", "Fruit Bat", "Vampire Bat", "Flying Fox", "Ghost Bat", "Horseshoe Bat"],
@@ -413,14 +415,23 @@ function generateFursona() {
   const genderPool = usesBinaryGenders ? binaryGenders : allGenders;
   const gender = genderPool[Math.floor(Math.random() * genderPool.length)];
   let name;
-  let funFact;
   if (isEvilMode) {
     name = evilNames[Math.floor(Math.random() * evilNames.length)];
+  } else {
+    if (gender === "Male") {
+      name = maleNames[Math.floor(Math.random() * maleNames.length)];
+    } else if (gender === "Female") {
+      name = femaleNames[Math.floor(Math.random() * femaleNames.length)];
+    } else {
+      name = neutralNames[Math.floor(Math.random() * neutralNames.length)];
+    }
+  }
+  let funFact;
+  if (isEvilMode) {
     funFact = evilFacts[Math.floor(Math.random() * evilFacts.length)];
     document.getElementById('name').textContent = `Name: ${name}`;
     document.getElementById('funFact').textContent = `Evil Fact: ${funFact}`;
   } else {
-    name = names[Math.floor(Math.random() * names.length)];
     funFact = funFacts[Math.floor(Math.random() * funFacts.length)];
     document.getElementById('name').textContent = `Name: ${name}`;
     document.getElementById('funFact').textContent = `Fun Fact: ${funFact}`;
