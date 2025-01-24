@@ -416,14 +416,22 @@ function generateFursona() {
   const gender = genderPool[Math.floor(Math.random() * genderPool.length)];
   let name;
   if (isEvilMode) {
-    name = evilNames[Math.floor(Math.random() * evilNames.length)];
-  } else {
-    if (gender === "Male") {
-      name = maleNames[Math.floor(Math.random() * maleNames.length)];
-    } else if (gender === "Female") {
-      name = femaleNames[Math.floor(Math.random() * femaleNames.length)];
+    if (Math.random() < 0.01) {
+      name = "Jamal";
     } else {
-      name = neutralNames[Math.floor(Math.random() * neutralNames.length)];
+      name = evilNames[Math.floor(Math.random() * evilNames.length)];
+    }
+  } else {
+    if (Math.random() < 0.01) {
+      name = "Jamal";
+    } else {
+      if (gender === "Male") {
+        name = maleNames[Math.floor(Math.random() * maleNames.length)];
+      } else if (gender === "Female") {
+        name = femaleNames[Math.floor(Math.random() * femaleNames.length)];
+      } else {
+        name = neutralNames[Math.floor(Math.random() * neutralNames.length)];
+      }
     }
   }
   let funFact;
