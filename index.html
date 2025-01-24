@@ -225,6 +225,17 @@ input:checked + .slider:before {
 .evil h1 {
   animation: flame 2s infinite;
 }
+
+.color-amount {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+input[type="range"] {
+  width: 200px;
+}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&amp;display=swap" rel="stylesheet">
 </head>
@@ -276,6 +287,11 @@ input:checked + .slider:before {
         <input type="checkbox" id="hybridToggle">
         <span class="slider"></span>
       </label>
+    </div>
+    <div class="preference-group color-amount">
+      <label>Number of Colors:</label>
+      <input type="range" id="colorAmount" min="2" max="6" value="3" step="1">
+      <span id="colorAmountDisplay">3</span>
     </div>
     <div class="preference-group color-scheme-select">
       <label>Color Scheme:</label>
@@ -405,8 +421,9 @@ function generateRandomColor(scheme) {
 }
 function generateColorPalette() {
   const scheme = document.getElementById('colorScheme').value;
+  const amount = parseInt(document.getElementById('colorAmount').value);
   const palette = [];
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < amount; i++) {
     palette.push(generateRandomColor(scheme));
   }
   return palette;
@@ -494,6 +511,10 @@ document.getElementById('colorScheme').addEventListener('change', function (e) {
     const selectedPreview = document.querySelector(`.${e.target.value}`);
     if (selectedPreview) selectedPreview.style.display = 'flex';
   }
+});
+document.getElementById('colorAmount').addEventListener('input', function (e) {
+  document.getElementById('colorAmountDisplay').textContent = e.target.value;
+  generateFursona();
 });
 generateFursona();</script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
