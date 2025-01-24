@@ -265,8 +265,8 @@ input:checked + .slider:before {
       <select id="genderPreference">
         <option value="binary">Binary Only (Male/Female)</option>
         <option value="all">All Genders</option>
-        <option value="masc">Masculine-Leaning</option>
-        <option value="fem">Feminine-Leaning</option>
+        <option value="masc">Male Only</option>
+        <option value="fem">Female Only</option>
         <option value="neutral">Gender Neutral Only</option>
       </select>
     </div>
@@ -425,10 +425,10 @@ function generateFursona() {
       gender = binaryGenders[Math.floor(Math.random() * binaryGenders.length)];
       break;
     case 'masc':
-      gender = mascGenders[Math.floor(Math.random() * mascGenders.length)];
+      gender = "Male";
       break;
     case 'fem':
-      gender = femGenders[Math.floor(Math.random() * femGenders.length)];
+      gender = "Female";
       break;
     case 'neutral':
       gender = neutralGenders[Math.floor(Math.random() * neutralGenders.length)];
