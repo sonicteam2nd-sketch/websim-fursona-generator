@@ -263,6 +263,7 @@ input[type="range"] {
     <div class="preference-group">
       <label>Age Range:</label>
       <select id="ageRange">
+        <option value="googoogaagaa">Googoogaagaa (0-2)</option>
         <option value="minor">Minor (13-17)</option>
         <option value="young" selected>Young (18-25)</option>
         <option value="adult">Adult (26-35)</option>
@@ -398,6 +399,8 @@ function generateHybridSpecies(availableSpecies) {
 function getAgeRange() {
   const range = document.getElementById('ageRange').value;
   switch (range) {
+    case 'googoogaagaa':
+      return [0, 2];
     case 'minor':
       return [13, 17];
     case 'young':
