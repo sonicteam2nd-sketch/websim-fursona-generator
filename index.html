@@ -329,24 +329,33 @@ input[type="range"] {
   <button class="evil-mode" onclick="toggleEvilMode()">&#x1f47f;</button>
 </div>
 
-<script>const maleNames = ["Liam", "Noah", "Oliver", "William", "James", "Benjamin", "Lucas", "Henry", "Theodore", "Jack", "Alexander", "Sebastian", "Michael", "Daniel", "Matthew", "Joseph", "Samuel", "David", "John", "Owen", "Dylan", "Luke", "Isaac", "Nathan", "Thomas", "Charles", "Caleb", "Joshua", "Andrew", "Christopher", "Ryan", "Adrian", "Christian", "Maverick", "Gabriel", "Elijah", "Aaron", "Adam", "Nicholas", "Mason", "Ethan", "Leo"];
-const femaleNames = ["Emma", "Olivia", "Ava", "Isabella", "Sophia", "Charlotte", "Mia", "Amelia", "Harper", "Evelyn", "Abigail", "Emily", "Elizabeth", "Avery", "Sofia", "Ella", "Madison", "Scarlett", "Victoria", "Grace", "Chloe", "Camila", "Penelope", "Riley", "Layla", "Nora", "Zoey", "Hannah", "Lily", "Ellie", "Violet", "Lucy", "Claire", "Audrey", "Bella", "Aurora", "Stella", "Maya", "Anna", "Caroline", "Julia", "Savannah", "Hazel"];
-const neutralNames = ["Luna", "Zephyr", "Atlas", "Nova", "Echo", "Sage", "River", "Sky", "Storm", "Ember", "Aurora", "Jade", "Onyx", "Azure", "Blaze", "Crystal", "Ash", "Raven", "Shadow", "Phoenix", "Willow", "Frost", "Dawn", "Dusk", "Maple", "Rain", "Winter", "Summer", "Autumn", "Spring", "Star", "Cloud", "Flare", "Midnight", "Twilight", "Moon", "Sun", "Comet", "Nebula", "Wind", "Ocean", "Forest", "Mountain", "Meadow", "Spirit", "Dream", "Mist", "Spark"];
+<script>
+const maleNames = ["Liam", "Noah", "Oliver", "William", "James", "Benjamin", "Lucas", "Henry", "Theodore", "Jack", "Alexander", "Sebastian", "Michael", "Daniel", "Matthew", "Joseph", "Samuel", "David", "John", "Owen", "Dylan", "Luke", "Isaac", "Nathan", "Thomas", "Charles", "Caleb", "Joshua", "Andrew", "Christopher", "Ryan", "Adrian", "Christian", "Maverick", "Gabriel", "Elijah", "Aaron", "Adam", "Nicholas", "Mason", "Ethan", "Leo", "Marcus", "Xavier", "Jasper", "Felix", "August", "Finn", "Atlas", "Axel", "Silas", "Kai", "Phoenix", "River", "Chase", "Apollo", "Hunter", "Victor", "Miles", "Oscar", "Max", "Julius", "Leon", "Milo", "Vincent", "Blake", "Wesley", "Austin", "Dominic", "Everett", "Brooks", "Asher", "Cole", "Declan", "Weston", "Ryder", "Reid", "Tate", "Zane", "Shane", "Roman", "Rowan", "Derek", "Dante", "Enzo", "Elliot", "Orion", "Drake", "Sterling", "Caspian", "Lance", "Bruce", "Clark", "Wade", "Cyrus", "Magnus", "Knox", "Titan", "Nash", "Rory"];
+
+const femaleNames = ["Emma", "Olivia", "Ava", "Isabella", "Sophia", "Charlotte", "Mia", "Amelia", "Harper", "Evelyn", "Abigail", "Emily", "Elizabeth", "Avery", "Sofia", "Ella", "Madison", "Scarlett", "Victoria", "Grace", "Chloe", "Camila", "Penelope", "Riley", "Layla", "Nora", "Zoey", "Hannah", "Lily", "Ellie", "Violet", "Lucy", "Claire", "Audrey", "Bella", "Aurora", "Stella", "Maya", "Anna", "Caroline", "Julia", "Savannah", "Hazel", "Ruby", "Alice", "Ivy", "Jade", "Iris", "Rose", "Athena", "Luna", "Selena", "Iris", "Sage", "Winter", "Dawn", "Willow", "Hope", "Faith", "Joy", "Eden", "Nova", "Skye", "Iris", "Wren", "Sage", "Fern", "Pearl", "Coral", "Crystal", "Juniper", "Maple", "Meadow", "River", "Melody", "Harmony", "Symphony", "Aria", "Lyra", "Celeste", "Venus", "Calypso", "Marina", "Sierra", "Autumn", "Summer", "April", "June", "Flora", "Fauna", "Gaia", "Iris", "Thea", "Cora", "Ivy", "Zara", "Quinn", "Astrid"];
+
+const neutralNames = ["Luna", "Zephyr", "Atlas", "Nova", "Echo", "Sage", "River", "Sky", "Storm", "Ember", "Aurora", "Jade", "Onyx", "Azure", "Blaze", "Crystal", "Ash", "Raven", "Shadow", "Phoenix", "Willow", "Frost", "Dawn", "Dusk", "Maple", "Rain", "Winter", "Summer", "Autumn", "Spring", "Star", "Cloud", "Flare", "Midnight", "Twilight", "Moon", "Sun", "Comet", "Nebula", "Wind", "Ocean", "Forest", "Mountain", "Meadow", "Spirit", "Dream", "Mist", "Spark", "Ash", "Brook", "Cedar", "Dale", "Eden", "Fern", "Grove", "Haven", "Isle", "Journey", "Kestrel", "Lake", "Marsh", "North", "Oak", "Pine", "Quest", "Reed", "Shore", "Tide", "Unity", "Vale", "Wave", "Zenith", "Meadow", "Leaf", "Glen", "Flow", "Dawn", "Dew", "Bay", "Reef", "Peak", "Pond", "Rain", "Stone", "Stream", "Hill", "Coast", "Crest", "Dell", "Field", "Glade", "Heath", "Isle", "Mist", "Path", "Ridge", "Shore", "Vale"];
+
 const evilNames = ["Void", "Doom", "Demon", "Satan", "Lucifer", "Crimson", "Malice", "Havoc", "Chaos", "Wrath", "Torment", "Venom", "Plague", "Reaper", "Hellfire", "Nightmare", "Shadow", "Darkness", "Abyss", "Terror", "Agony", "Despair", "Misery", "Dread", "Blight", "Ruin", "Malefic", "Nether", "Inferno", "Eclipse"];
+
 const speciesByGroup = {
-  mammals: ["Wolf", "Fox", "Cat", "Lion", "Tiger", "Rabbit", "Deer", "Raccoon", "Red Panda", "Arctic Fox", "Lynx", "Hyena", "Otter", "Fennec Fox", "Fruit Bat", "Vampire Bat", "Flying Fox", "Ghost Bat", "Horseshoe Bat", "Mouse", "Rat", "Hamster", "Gerbil", "Guinea Pig", "Chinchilla", "Capybara", "Squirrel", "Chipmunk", "Prairie Dog", "Beaver", "Porcupine", "Skunk"],
-  reptiles: ["Snake", "Gecko", "Bearded Dragon", "Monitor Lizard", "Iguana", "Chameleon", "Komodo Dragon", "Skink", "Turtle", "Crocodile", "Alligator"],
-  insects: ["Butterfly", "Moth", "Mantis", "Beetle", "Dragonfly", "Bee", "Ant", "Grasshopper", "Firefly", "Cricket", "Ladybug", "Spider", "Scorpion", "Tarantula", "Jumping Spider", "Crab", "Hermit Crab", "Lobster", "Shrimp", "Horseshoe Crab", "Slug", "Snail", "Garden Snail", "Sea Slug", "Banana Slug"],
-  mythical: ["Dragon", "Protogen", "Dutch Angel Dragon", "Sergal", "Wyvern", "Eastern Dragon", "Basilisk", "Hydra", "Phoenix", "Unicorn", "Kitsune"],
-  aquatic: ["Shark", "Dolphin", "Orca", "Seal", "Sea Otter", "Octopus", "Manta Ray", "Axolotl", "Sea Dragon", "Narwhal", "Seahorse", "Anglerfish"]
+  mammals: ["Wolf", "Fox", "Cat", "Lion", "Tiger", "Rabbit", "Deer", "Raccoon", "Red Panda", "Arctic Fox", "Lynx", "Hyena", "Otter", "Fennec Fox", "Fruit Bat", "Vampire Bat", "Flying Fox", "Ghost Bat", "Horseshoe Bat", "Mouse", "Rat", "Hamster", "Gerbil", "Guinea Pig", "Chinchilla", "Capybara", "Squirrel", "Chipmunk", "Prairie Dog", "Beaver", "Porcupine", "Skunk", "Pangolin", "Koala", "Kangaroo", "Wallaby", "Meerkat", "Serval", "Ocelot", "Caracal", "Margay", "Leopard", "Jaguar", "Cheetah", "Cougar", "Lynx", "Bobcat", "Wombat", "Hedgehog", "Ferret", "Mink", "Stoat", "Ermine", "Pine Marten", "Badger", "Wolverine", "Sea Lion", "Elephant Seal", "Harbor Seal", "Ringed Seal", "Fur Seal", "Walrus", "Manatee", "Dugong", "Elephant", "Rhinoceros", "Hippopotamus", "Giraffe", "Okapi", "Zebra", "Horse", "Donkey", "Mule", "Tapir", "Wild Boar", "Warthog", "Red Fox", "Gray Fox", "Swift Fox", "Kit Fox", "Bat-eared Fox", "Tanuki", "Red Wolf", "Arctic Wolf", "Timber Wolf", "Ethiopian Wolf", "Maned Wolf", "Dhole", "African Wild Dog", "Coyote", "Golden Jackal", "Black-backed Jackal"],
+  reptiles: ["Snake", "Gecko", "Bearded Dragon", "Monitor Lizard", "Iguana", "Chameleon", "Komodo Dragon", "Skink", "Turtle", "Crocodile", "Alligator", "Python", "Boa Constrictor", "Anaconda", "Viper", "Cobra", "Mamba", "Rattlesnake", "Copperhead", "Cottonmouth", "Coral Snake", "King Snake", "Milk Snake", "Corn Snake", "Ball Python", "Green Tree Python", "Rainbow Boa", "Rosy Boa", "Sand Boa", "Garter Snake", "Water Snake", "Grass Snake", "Black Racer", "Whip Snake", "File Snake", "Sea Snake", "Sea Krait", "Horned Viper", "Death Adder", "Taipan", "Black Mamba", "Green Mamba", "Spitting Cobra", "King Cobra", "Inland Taipan", "Eastern Brown Snake"],
+  insects: ["Butterfly", "Moth", "Mantis", "Beetle", "Dragonfly", "Bee", "Ant", "Grasshopper", "Firefly", "Cricket", "Ladybug", "Spider", "Scorpion", "Tarantula", "Jumping Spider", "Crab", "Hermit Crab", "Lobster", "Shrimp", "Horseshoe Crab", "Slug", "Snail", "Garden Snail", "Sea Slug", "Banana Slug", "Stag Beetle", "Hercules Beetle", "Atlas Beetle", "Rhinoceros Beetle", "Goliath Beetle", "Jewel Beetle", "Long-horned Beetle", "Luna Moth", "Atlas Moth", "Cecropia Moth", "Polyphemus Moth", "Emperor Moth", "Ghost Moth", "Rosy Maple Moth", "Praying Mantis", "Orchid Mantis", "Dead Leaf Mantis", "Ghost Mantis", "Flower Mantis", "Shield Mantis", "Giant Asian Mantis", "European Mantis", "Chinese Mantis", "African Mantis", "Jumping Spider", "Peacock Spider", "Wolf Spider", "Orb Weaver", "Black Widow", "Brown Recluse", "Huntsman Spider", "Garden Spider", "Daddy Long Legs", "Trapdoor Spider"],
+  mythical: ["Dragon", "Protogen", "Dutch Angel Dragon", "Sergal", "Wyvern", "Eastern Dragon", "Basilisk", "Hydra", "Phoenix", "Unicorn", "Kitsune", "Gryphon", "Chimera", "Manticore", "Pegasus", "Cerberus", "Sphinx", "Minotaur", "Centaur", "Harpy", "Mermaid", "Siren", "Naga", "Kraken", "Leviathan", "Thunderbird", "Roc", "Hippogriff", "Cockatrice", "Amphiptere", "Wyvern", "Lindworm", "Salamander", "Fenrir", "Jormungandr", "Sleipnir", "Kelpie", "Unicorn", "Alicorn", "Nightmare", "Hippocampus", "Peryton", "Quetzalcoatl", "Carbuncle", "Catoblepas", "Kirin", "Qilin", "Longma", "Baku", "Raiju", "Pixiu"],
+  aquatic: ["Shark", "Dolphin", "Orca", "Seal", "Sea Otter", "Octopus", "Manta Ray", "Axolotl", "Sea Dragon", "Narwhal", "Seahorse", "Anglerfish", "Hammerhead Shark", "Great White Shark", "Tiger Shark", "Mako Shark", "Thresher Shark", "Whale Shark", "Basking Shark", "Nurse Shark", "Leopard Shark", "Blue Shark", "Reef Shark", "Goblin Shark", "Wobbegong", "Port Jackson Shark", "Epaulette Shark", "Bamboo Shark", "Carpet Shark", "Horn Shark", "Swell Shark", "Cookie Cutter Shark", "Lanternshark", "Catshark", "Dogfish", "Angel Shark", "Sawshark", "Guitarfish", "Stingray", "Eagle Ray", "Manta Ray", "Devil Ray", "Cownose Ray", "Electric Ray", "Butterfly Ray", "Skate"]
 };
+
 const mascGenders = ["Male", "Demiboy", "Transmasculine", "Male-Flux"];
 const femGenders = ["Female", "Demigirl", "Transfeminine", "Female-Flux"];
 const neutralGenders = ["Non-binary", "Agender", "Gender-fluid", "Neutrois", "Pangender"];
 const binaryGenders = ["Male", "Female"];
 const allGenders = [...mascGenders, ...femGenders, ...neutralGenders];
-const funFacts = ["Can speak to houseplants", "Collects vintage teacups", "Has a secret talent for yodeling", "Makes their own cheese", "Can solve a Rubik's cube underwater", "Knows all the lyrics to every 80s song", "Has never seen their own tail", "Accidentally invented a new type of dance", "Can balance 12 spoons on their nose", "Only walks backwards on Tuesdays", "Has memorized pi to 314 digits", "Communicates with space aliens via interpretive dance", "Knits sweaters for trees", "Can smell colors", "Hibernates during summer instead of winter", "Collects antique doorknobs", "Has perfect pitch but only while eating ice cream", "Learned ventriloquism from YouTube videos", "Writes poetry in ancient runes", "Speaks fluent dolphin", "Makes tiny hats for butterflies", "Can juggle while sleeping", "Grows rainbow-colored carrots", "Teaches mathematics to squirrels", "Has a collection of haunted teapots", "Knows the birthday of every cloud", "Paints portraits using only their tail", "Invented a new primary color", "Can teleport but only 3 inches at a time", "Has a PhD in bubble-blowing", "Knows the secret handshake of the universe", "Grows sparkles instead of fur", "Can read minds but only of potted plants", "Has never seen their own reflection", "Tap dances in zero gravity", "Makes music by sneezing", "Collects clouds in jars", "Speaks backwards on full moons", "Can taste the color blue", "Teaches yoga to rocks", "Has invisible stripes", "Invented a new number between 7 and 8", "Only sleeps while standing on their head", "Can fold space-time but only on Thursdays", "Breeds rainbow-colored dust bunnies", "Has conversations with their own shadow", "Makes wishes come true but they're always slightly wrong", "Can see through walls but only brick ones", "Isn't very smart", "Allergic to the number 7", "Can photocopy memories", "Speaks in Comic Sans", "Only eats foods that start with P", "Charges their phone with static electricity", "Has a collection of imaginary friends' portraits", "Can email ghosts", "Measures time in sneezes", "Trades stocks with woodland creatures", "Has mastered the art of underwater basket weaving", "Knits WiFi signals into scarves", "Can parkour but only in slow motion", "Makes sandwiches in their sleep", "Collects the sound of falling leaves", "Invented a new primary number", "Teaches calculus to houseplants", "Can smell tomorrow's weather", "Bakes cookies using moonlight", "Has a black belt in competitive napping", "Dreams in programming languages", "Can translate cat memes into doggo", "Has a collection of vintage air guitars", "Makes origami out of moonbeams", "Can juggle quantum particles", "Grows bonsai clouds in their garden", "Has perfected the art of sleeping with eyes open", "Communicates exclusively through interpretive dance", "Collects echoes in mason jars", "Can smell wifi signals", "Breeds invisible butterflies", "Makes music by arranging raindrops", "Has a degree in unicorn psychology", "Invented a new shade of invisible", "Teaches philosophy to goldfish", "Knits sweaters from morning fog"];
-const evilFacts = ["Enjoys long walks in the void", "Collector of lost souls", "Has a pet demon", "Allergic to holy water", "Can speak in tongues", "Sees into your nightmares", "Favorite food is despair", "Masters degree in chaos", "Bathes in hellfire", "Only sleeps during blood moons", "Feeds on negative emotions", "Has a collection of cursed artifacts", "Can summon minor demons", "Turns water into void juice", "Practices forbidden magic", "Speaks exclusively in evil laughs", "Creates portals to the nether realm", "Harvests moonless nights", "Studies ancient curses", "Drinks liquid darkness", "Has a PhD in necromancy", "Gardens with poisonous plants", "Enchants objects with malice", "Dances with shadows"];
+
+const funFacts = ["Can speak to houseplants", "Collects vintage teacups", "Has a secret talent for yodeling", "Makes their own cheese", "Can solve a Rubik's cube underwater", "Knows all the lyrics to every 80s song", "Has never seen their own tail", "Accidentally invented a new type of dance", "Can balance 12 spoons on their nose", "Only walks backwards on Tuesdays", "Has memorized pi to 314 digits", "Communicates with space aliens via interpretive dance", "Knits sweaters for trees", "Can smell colors", "Hibernates during summer instead of winter", "Collects antique doorknobs", "Has perfect pitch but only while eating ice cream", "Learned ventriloquism from YouTube videos", "Writes poetry in ancient runes", "Speaks fluent dolphin", "Makes tiny hats for butterflies", "Can juggle while sleeping", "Grows rainbow-colored carrots", "Teaches mathematics to squirrels", "Has a collection of haunted teapots", "Knows the birthday of every cloud", "Paints portraits using only their tail", "Invented a new primary color", "Can teleport but only 3 inches at a time", "Has a PhD in bubble-blowing", "Knows the secret handshake of the universe", "Grows sparkles instead of fur", "Can read minds but only of potted plants", "Has never seen their own reflection", "Tap dances in zero gravity", "Makes music by sneezing", "Collects clouds in jars", "Speaks backwards on full moons", "Can taste the color blue", "Teaches yoga to rocks", "Has invisible stripes", "Invented a new number between 7 and 8", "Only sleeps while standing on their head", "Can fold space-time but only on Thursdays", "Breeds rainbow-colored dust bunnies", "Has conversations with their own shadow", "Makes wishes come true but they're always slightly wrong", "Can see through walls but only brick ones", "Isn't very smart", "Allergic to the number 7", "Can photocopy memories", "Speaks in Comic Sans", "Only eats foods that start with P", "Charges their phone with static electricity", "Has a collection of imaginary friends' portraits", "Can email ghosts", "Measures time in sneezes", "Trades stocks with woodland creatures", "Has mastered the art of underwater basket weaving", "Knits WiFi signals into scarves", "Can parkour but only in slow motion", "Makes sandwiches in their sleep", "Collects the sound of falling leaves", "Invented a new primary number", "Teaches calculus to houseplants", "Can smell tomorrow's weather", "Bakes cookies using moonlight", "Has a black belt in competitive napping", "Dreams in programming languages", "Can translate cat memes into doggo", "Has a collection of vintage air guitars", "Makes origami out of moonbeams", "Can juggle quantum particles", "Grows bonsai clouds in their garden", "Has perfected the art of sleeping with eyes open", "Communicates exclusively through interpretive dance", "Collects echoes in mason jars", "Can smell wifi signals", "Breeds invisible butterflies", "Makes music by arranging raindrops", "Has a degree in unicorn psychology", "Invented a new shade of invisible", "Teaches philosophy to goldfish", "Knits sweaters from morning fog", "Can paint with rainbows", "Invented a new type of cloud", "Grows crystals in their sleep", "Has a collection of impossible objects", "Speaks in palindromes", "Can juggle thoughts", "Makes music from starlight", "Breeds miniature dragons", "Collects forgotten dreams", "Bakes cookies with moonbeams", "Teaches philosophy to flowers", "Writes stories in dewdrops", "Dances with auroras", "Builds castles in parallel universes", "Photographs imaginary landscapes", "Makes sculptures from silence", "Knits sweaters from sunbeams", "Collects the sound of snowfall", "Grows gardens in the clouds", "Paints with northern lights", "Makes jewelry from stardust", "Speaks the language of trees", "Can fold time like origami", "Brews tea from meteor showers", "Plays chess with their shadow", "Makes maps of imaginary places", "Collects the scent of seasons", "Dances with quantum particles", "Writes music for plants", "Creates new colors every Tuesday", "Has a library of impossible books", "Makes perfume from memories", "Builds nests from moonbeams", "Can taste the sound of colors", "Grows flowers in zero gravity"];
+
+const evilFacts = ["Enjoys long walks in the void", "Collector of lost souls", "Has a pet demon", "Allergic to holy water", "Can speak in tongues", "Sees into your nightmares", "Favorite food is despair", "Masters degree in chaos", "Bathes in hellfire", "Only sleeps during blood moons", "Feeds on negative emotions", "Has a collection of cursed artifacts", "Can summon minor demons", "Turns water into void juice", "Practices forbidden magic", "Speaks exclusively in evil laughs", "Creates portals to the nether realm", "Harvests moonless nights", "Studies ancient curses", "Drinks liquid darkness", "Has a PhD in necromancy", "Gardens with poisonous plants", "Enchants objects with malice", "Dances with shadows", "Collects souls as a hobby", "Makes deals at crossroads", "Whispers ancient curses", "Breeds shadow creatures", "Commands an army of nightmares", "Harvests fear for sustenance", "Crafts artifacts of doom", "Speaks in reverse prophecies", "Summons eldritch horrors", "Practices dark arithmancy", "Weaves webs of chaos", "Brews potions of eternal darkness", "Conducts rituals of unbeing", "Channels void energies", "Masters forbidden knowledge", "Corrupts reality itself", "Bends laws of nature", "Manifests cosmic horrors", "Draws power from black holes", "Creates paradox loops", "Unravels time streams", "Devours light itself", "Shapes nightmares into reality", "Warps the fabric of existence"];
+
 const colorSchemes = {
   warm: {
     hueRange: [0, 60],
@@ -369,7 +378,9 @@ const colorSchemes = {
     lightness: [70, 90]
   }
 };
+
 let isEvilMode = false;
+
 function getSpeciesList() {
   const groupSelection = document.getElementById('speciesGroup').value;
   if (groupSelection === 'all') {
@@ -377,11 +388,13 @@ function getSpeciesList() {
   }
   return speciesByGroup[groupSelection] || [];
 }
+
 function generateHybridSpecies(availableSpecies) {
   const species1 = availableSpecies[Math.floor(Math.random() * availableSpecies.length)];
   const species2 = availableSpecies[Math.floor(Math.random() * availableSpecies.length)];
   return species1 === species2 ? species1 : `${species1}-${species2} Hybrid`;
 }
+
 function getAgeRange() {
   const range = document.getElementById('ageRange').value;
   switch (range) {
@@ -399,6 +412,7 @@ function getAgeRange() {
       return [13, 150];
   }
 }
+
 function generateRandomColor(scheme) {
   if (isEvilMode) {
     const evilHue = Math.random() > 0.5 ? 0 : 300 + Math.floor(Math.random() * 60);
@@ -419,6 +433,7 @@ function generateRandomColor(scheme) {
   const lightness = schemeConfig.lightness[0] + Math.floor(Math.random() * (schemeConfig.lightness[1] - schemeConfig.lightness[0]));
   return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
 }
+
 function generateColorPalette() {
   const scheme = document.getElementById('colorScheme').value;
   const amount = parseInt(document.getElementById('colorAmount').value);
@@ -428,6 +443,7 @@ function generateColorPalette() {
   }
   return palette;
 }
+
 function generateFursona() {
   const availableSpecies = getSpeciesList();
   const allowHybrids = document.getElementById('hybridToggle').checked;
@@ -494,6 +510,7 @@ function generateFursona() {
   pawPrint.offsetHeight;
   pawPrint.style.animation = 'bounce 0.5s ease';
 }
+
 function toggleEvilMode() {
   isEvilMode = !isEvilMode;
   const container = document.querySelector('.container');
@@ -504,6 +521,7 @@ function toggleEvilMode() {
   }
   generateFursona();
 }
+
 document.getElementById('colorScheme').addEventListener('change', function (e) {
   const previews = document.querySelectorAll('.scheme-preview');
   previews.forEach(preview => preview.style.display = 'none');
@@ -512,10 +530,13 @@ document.getElementById('colorScheme').addEventListener('change', function (e) {
     if (selectedPreview) selectedPreview.style.display = 'flex';
   }
 });
+
 document.getElementById('colorAmount').addEventListener('input', function (e) {
   document.getElementById('colorAmountDisplay').textContent = e.target.value;
   generateFursona();
 });
-generateFursona();</script>
+
+generateFursona();
+</script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
 </body></html>
