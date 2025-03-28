@@ -316,6 +316,11 @@ input[type="range"] {
       <input type="range" id="colorAmount" min="2" max="6" value="3" step="1">
       <span id="colorAmountDisplay">3</span>
     </div>
+    <div class="preference-group">
+      <label>Number of Fun Facts:</label>
+      <input type="range" id="factCount" min="1" max="5" value="1" step="1">
+      <span id="factCountDisplay">1</span>
+    </div>
   </div>
 
   <div class="fursona-display">
@@ -324,7 +329,7 @@ input[type="range"] {
     <p id="age">Age: </p>
     <p id="gender">Gender: </p>
     <div class="color-palette" id="colorPalette"></div>
-    <p id="funFact">Fun Fact: </p>
+    <div id="funFacts"></div>
   </div>
   <button onclick="window.generateFursona()">Generate New Fursona!</button>
   <button class="evil-mode" onclick="window.toggleEvilMode()">&#x1f47f;</button>
@@ -335,7 +340,8 @@ input[type="range"] {
   "imports": {
     "/config.js": "./config.js",
     "/data.js": "./data.js",
-    "/funFacts.js": "./funFacts.js"
+    "/funFacts.js": "./funFacts.js",
+    "/funFacts2.js": "./funFacts2.js"
   }
 }
 </script>
@@ -343,7 +349,7 @@ input[type="range"] {
 import { ageRanges, colorSchemes } from '/config.js';
 import { speciesByGroup, maleNames, femaleNames, neutralNames, evilNames, 
          mascGenders, femGenders, neutralGenders, binaryGenders, allGenders } from '/data.js';
-import { getFunFact } from '/funFacts.js';
+import { getMultipleFunFacts } from '/funFacts2.js';
 
 let isEvilMode = false;
 
@@ -386,9 +392,16 @@ window.generateFursona = function() {
       name = neutralNames[Math.floor(Math.random() * neutralNames.length)];
     }
   }
-  const funFact = getFunFact(age, isEvilMode, document.getElementById('speciesGroup').value);
+  const factCount = parseInt(document.getElementById('factCount').value);
+  const funFacts = getMultipleFunFacts(age, isEvilMode, document.getElementById('speciesGroup').value, factCount);
+  const funFactsDiv = document.getElementById('funFacts');
+  funFactsDiv.innerHTML = '';
+  funFacts.forEach(fact => {
+    const p = document.createElement('p');
+    p.textContent = `${isEvilMode ? 'Evil' : 'Fun'} Fact: ${fact}`;
+    funFactsDiv.appendChild(p);
+  });
   document.getElementById('name').textContent = `Name: ${name}`;
-  document.getElementById('funFact').textContent = `${isEvilMode ? 'Evil' : 'Fun'} Fact: ${funFact}`;
   document.getElementById('species').textContent = `Species: ${chosenSpecies}`;
   document.getElementById('age').textContent = `Age: ${age}`;
   document.getElementById('gender').textContent = `Gender: ${gender}`;
@@ -494,6 +507,11 @@ document.getElementById('colorScheme').addEventListener('change', function (e) {
 
 document.getElementById('colorAmount').addEventListener('input', function (e) {
   document.getElementById('colorAmountDisplay').textContent = e.target.value;
+  generateFursona();
+});
+
+document.getElementById('factCount').addEventListener('input', function (e) {
+  document.getElementById('factCountDisplay').textContent = e.target.value;
   generateFursona();
 });
 

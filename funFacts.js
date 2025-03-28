@@ -516,25 +516,3 @@ const speciesSpecificFacts = {
     "Has the most graceful swimming style"
   ]
 };
-
-export function getFunFact(age, isEvil, speciesGroup) {
-  if (isEvil) return evilFacts[Math.floor(Math.random() * evilFacts.length)];
-  
-  let ageFacts;
-  if (age <= 2) ageFacts = babyFacts;
-  else if (age <= 17) ageFacts = minorFacts;
-  else if (age <= 25) ageFacts = youngAdultFacts;
-  else if (age <= 35) ageFacts = adultFacts;
-  else if (age <= 50) ageFacts = matureFacts;
-  else ageFacts = ancientFacts;
-
-  // 50% chance of species-specific fact if species group is provided
-  if (speciesGroup && speciesGroup !== 'all' && Math.random() < 0.5 && speciesSpecificFacts[speciesGroup]) {
-    return speciesSpecificFacts[speciesGroup][Math.floor(Math.random() * speciesSpecificFacts[speciesGroup].length)];
-  }
-
-  // Otherwise use age-appropriate or general fact
-  return Math.random() < 0.8 
-    ? ageFacts[Math.floor(Math.random() * ageFacts.length)]
-    : generalFacts[Math.floor(Math.random() * generalFacts.length)];
-}
