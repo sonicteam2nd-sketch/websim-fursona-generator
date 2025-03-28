@@ -386,7 +386,7 @@ window.generateFursona = function() {
       name = neutralNames[Math.floor(Math.random() * neutralNames.length)];
     }
   }
-  const funFact = getFunFact(age, isEvilMode);
+  const funFact = getFunFact(age, isEvilMode, document.getElementById('speciesGroup').value);
   document.getElementById('name').textContent = `Name: ${name}`;
   document.getElementById('funFact').textContent = `${isEvilMode ? 'Evil' : 'Fun'} Fact: ${funFact}`;
   document.getElementById('species').textContent = `Species: ${chosenSpecies}`;

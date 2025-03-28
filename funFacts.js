@@ -404,7 +404,120 @@ const evilFacts = [
   "Warps the fabric of existence"
 ];
 
-export function getFunFact(age, isEvil) {
+const speciesSpecificFacts = {
+  mammals: [
+    "Has the fluffiest fur in town",
+    "Loves chasing their own tail",
+    "Expert at digging holes",
+    "Can purr in multiple octaves",
+    "Always lands on their paws",
+    "Has retractable claws",
+    "Excellent at marking territory",
+    "Professional tree climber",
+    "Masters of the puppy-dog eyes",
+    "Whiskers can detect emotions",
+    "Expert at catching mice",
+    "Professional nap enthusiast",
+    "Has incredibly soft pawpads",
+    "Can smell treats from miles away",
+    "Expert at finding sunny spots",
+    "Professional belly rub receiver",
+    "Has mastered the art of zooming",
+    "Professional treat beggar",
+    "Expert at finding warm spots",
+    "Has the most boopable nose"
+  ],
+  reptiles: [
+    "Sheds skin in one piece",
+    "Can detach tail at will",
+    "Expert at basking in sunlight",
+    "Has the shiniest scales",
+    "Can climb glass surfaces",
+    "Masters of the tongue flick",
+    "Professional heat seeker",
+    "Can change color at will",
+    "Expert at staying still",
+    "Has incredible grip strength",
+    "Can regrow lost scales",
+    "Professional bug catcher",
+    "Has the most elegant scales",
+    "Can sense vibrations in the ground",
+    "Expert at finding warm rocks",
+    "Professional sunbather",
+    "Has mastered the art of lounging",
+    "Can swim like a torpedo",
+    "Expert at shedding",
+    "Has the most impressive dewlap"
+  ],
+  insects: [
+    "Can walk on ceilings",
+    "Glows in the dark",
+    "Expert at metamorphosis",
+    "Has the most colorful wings",
+    "Can produce silk",
+    "Masters of camouflage",
+    "Professional pollinator",
+    "Can lift 50x their weight",
+    "Expert at building nests",
+    "Has compound eyes",
+    "Can jump incredible distances",
+    "Professional nectar collector",
+    "Has the most intricate antennae",
+    "Can smell flowers miles away",
+    "Expert at flying backwards",
+    "Professional web weaver",
+    "Has mastered the art of buzzing",
+    "Can produce honey",
+    "Expert at hiding",
+    "Has the most beautiful wing patterns"
+  ],
+  mythical: [
+    "Can breathe multiple elements",
+    "Phases through dimensions",
+    "Expert at casting spells",
+    "Has ancient magical powers",
+    "Can transform at will",
+    "Masters of illusion magic",
+    "Professional prophecy maker",
+    "Can control the weather",
+    "Expert at teleportation",
+    "Has immortal wisdom",
+    "Can speak all languages",
+    "Professional curse breaker",
+    "Has the most powerful magic",
+    "Can open portals to other worlds",
+    "Expert at potion making",
+    "Professional dream walker",
+    "Has mastered ancient arts",
+    "Can read minds",
+    "Expert at fortune telling",
+    "Has the most powerful artifacts"
+  ],
+  aquatic: [
+    "Can breathe underwater",
+    "Creates beautiful bubble patterns",
+    "Expert at deep diving",
+    "Has bioluminescent markings",
+    "Can communicate via sonar",
+    "Masters of water dance",
+    "Professional reef explorer",
+    "Can swim at incredible speeds",
+    "Expert at echolocation",
+    "Has the most colorful fins",
+    "Can control water currents",
+    "Professional pearl finder",
+    "Has the most beautiful scales",
+    "Can navigate by starlight",
+    "Expert at coral gardening",
+    "Professional wave rider",
+    "Has mastered the art of floating",
+    "Can talk to fish",
+    "Expert at holding breath",
+    "Has the most graceful swimming style"
+  ]
+};
+
+export function getFunFact(age, isEvil, speciesGroup) {
   if (isEvil) return evilFacts[Math.floor(Math.random() * evilFacts.length)];
   
   let ageFacts;
@@ -415,7 +528,12 @@ export function getFunFact(age, isEvil) {
   else if (age <= 50) ageFacts = matureFacts;
   else ageFacts = ancientFacts;
 
-  // 80% chance of age-appropriate fact, 20% chance of general fact
+  // 50% chance of species-specific fact if species group is provided
+  if (speciesGroup && speciesGroup !== 'all' && Math.random() < 0.5 && speciesSpecificFacts[speciesGroup]) {
+    return speciesSpecificFacts[speciesGroup][Math.floor(Math.random() * speciesSpecificFacts[speciesGroup].length)];
+  }
+
+  // Otherwise use age-appropriate or general fact
   return Math.random() < 0.8 
     ? ageFacts[Math.floor(Math.random() * ageFacts.length)]
     : generalFacts[Math.floor(Math.random() * generalFacts.length)];
