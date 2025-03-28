@@ -326,8 +326,8 @@ input[type="range"] {
     <div class="color-palette" id="colorPalette"></div>
     <p id="funFact">Fun Fact: </p>
   </div>
-  <button onclick="generateFursona()">Generate New Fursona!</button>
-  <button class="evil-mode" onclick="toggleEvilMode()">&#x1f47f;</button>
+  <button onclick="window.generateFursona()">Generate New Fursona!</button>
+  <button class="evil-mode" onclick="window.toggleEvilMode()">&#x1f47f;</button>
 </div>
 
 <script type="importmap">
@@ -346,6 +346,77 @@ import { speciesByGroup, maleNames, femaleNames, neutralNames, evilNames,
 import { getFunFact } from '/funFacts.js';
 
 let isEvilMode = false;
+
+window.generateFursona = function() {
+  const availableSpecies = getSpeciesList();
+  const allowHybrids = document.getElementById('hybridToggle').checked;
+  const chosenSpecies = allowHybrids && Math.random() > 0.5 ? generateHybridSpecies(availableSpecies) : availableSpecies[Math.floor(Math.random() * availableSpecies.length)];
+  const [minAge, maxAge] = getAgeRange();
+  const age = Math.floor(Math.random() * (maxAge - minAge + 1)) + minAge;
+  const genderPref = document.getElementById('genderPreference').value;
+  const allGenders = [...binaryGenders, ...mascGenders, ...femGenders, ...neutralGenders];
+  let gender;
+  switch (genderPref) {
+    case 'binary':
+      gender = binaryGenders[Math.floor(Math.random() * binaryGenders.length)];
+      break;
+    case 'masc':
+      gender = "Male";
+      break;
+    case 'fem':
+      gender = "Female";
+      break;
+    case 'neutral':
+      gender = neutralGenders[Math.floor(Math.random() * neutralGenders.length)];
+      break;
+    default:
+      gender = allGenders[Math.floor(Math.random() * allGenders.length)];
+  }
+  let name;
+  if (isEvilMode) {
+    name = Math.random() < 0.01 ? "Jamal" : evilNames[Math.floor(Math.random() * evilNames.length)];
+  } else {
+    if (Math.random() < 0.01) {
+      name = "Jamal";
+    } else if (gender === "Male" || mascGenders.includes(gender)) {
+      name = maleNames[Math.floor(Math.random() * maleNames.length)];
+    } else if (gender === "Female" || femGenders.includes(gender)) {
+      name = femaleNames[Math.floor(Math.random() * femaleNames.length)];
+    } else {
+      name = neutralNames[Math.floor(Math.random() * neutralNames.length)];
+    }
+  }
+  const funFact = getFunFact(age, isEvilMode);
+  document.getElementById('name').textContent = `Name: ${name}`;
+  document.getElementById('funFact').textContent = `${isEvilMode ? 'Evil' : 'Fun'} Fact: ${funFact}`;
+  document.getElementById('species').textContent = `Species: ${chosenSpecies}`;
+  document.getElementById('age').textContent = `Age: ${age}`;
+  document.getElementById('gender').textContent = `Gender: ${gender}`;
+  const palette = generateColorPalette();
+  const paletteDiv = document.getElementById('colorPalette');
+  paletteDiv.innerHTML = '';
+  palette.forEach(color => {
+    const swatch = document.createElement('div');
+    swatch.className = 'color-swatch';
+    swatch.style.backgroundColor = color;
+    paletteDiv.appendChild(swatch);
+  });
+  const pawPrint = document.querySelector('.paw-print');
+  pawPrint.style.animation = 'none';
+  pawPrint.offsetHeight;
+  pawPrint.style.animation = 'bounce 0.5s ease';
+}
+
+window.toggleEvilMode = function() {
+  isEvilMode = !isEvilMode;
+  const container = document.querySelector('.container');
+  if (isEvilMode) {
+    container.classList.add('evil');
+  } else {
+    container.classList.remove('evil');
+  }
+  generateFursona();
+}
 
 function getSpeciesList() {
   const groupSelection = document.getElementById('speciesGroup').value;
@@ -410,77 +481,6 @@ function generateColorPalette() {
     palette.push(generateRandomColor(scheme));
   }
   return palette;
-}
-
-function generateFursona() {
-  const availableSpecies = getSpeciesList();
-  const allowHybrids = document.getElementById('hybridToggle').checked;
-  const chosenSpecies = allowHybrids && Math.random() > 0.5 ? generateHybridSpecies(availableSpecies) : availableSpecies[Math.floor(Math.random() * availableSpecies.length)];
-  const [minAge, maxAge] = getAgeRange();
-  const age = Math.floor(Math.random() * (maxAge - minAge + 1)) + minAge;
-  const genderPref = document.getElementById('genderPreference').value;
-  const allGenders = [...binaryGenders, ...mascGenders, ...femGenders, ...neutralGenders];
-  let gender;
-  switch (genderPref) {
-    case 'binary':
-      gender = binaryGenders[Math.floor(Math.random() * binaryGenders.length)];
-      break;
-    case 'masc':
-      gender = "Male";
-      break;
-    case 'fem':
-      gender = "Female";
-      break;
-    case 'neutral':
-      gender = neutralGenders[Math.floor(Math.random() * neutralGenders.length)];
-      break;
-    default:
-      gender = allGenders[Math.floor(Math.random() * allGenders.length)];
-  }
-  let name;
-  if (isEvilMode) {
-    name = Math.random() < 0.01 ? "Jamal" : evilNames[Math.floor(Math.random() * evilNames.length)];
-  } else {
-    if (Math.random() < 0.01) {
-      name = "Jamal";
-    } else if (gender === "Male" || mascGenders.includes(gender)) {
-      name = maleNames[Math.floor(Math.random() * maleNames.length)];
-    } else if (gender === "Female" || femGenders.includes(gender)) {
-      name = femaleNames[Math.floor(Math.random() * femaleNames.length)];
-    } else {
-      name = neutralNames[Math.floor(Math.random() * neutralNames.length)];
-    }
-  }
-  const funFact = getFunFact(age, isEvilMode);
-  document.getElementById('name').textContent = `Name: ${name}`;
-  document.getElementById('funFact').textContent = `${isEvilMode ? 'Evil' : 'Fun'} Fact: ${funFact}`;
-  document.getElementById('species').textContent = `Species: ${chosenSpecies}`;
-  document.getElementById('age').textContent = `Age: ${age}`;
-  document.getElementById('gender').textContent = `Gender: ${gender}`;
-  const palette = generateColorPalette();
-  const paletteDiv = document.getElementById('colorPalette');
-  paletteDiv.innerHTML = '';
-  palette.forEach(color => {
-    const swatch = document.createElement('div');
-    swatch.className = 'color-swatch';
-    swatch.style.backgroundColor = color;
-    paletteDiv.appendChild(swatch);
-  });
-  const pawPrint = document.querySelector('.paw-print');
-  pawPrint.style.animation = 'none';
-  pawPrint.offsetHeight;
-  pawPrint.style.animation = 'bounce 0.5s ease';
-}
-
-function toggleEvilMode() {
-  isEvilMode = !isEvilMode;
-  const container = document.querySelector('.container');
-  if (isEvilMode) {
-    container.classList.add('evil');
-  } else {
-    container.classList.remove('evil');
-  }
-  generateFursona();
 }
 
 document.getElementById('colorScheme').addEventListener('change', function (e) {
