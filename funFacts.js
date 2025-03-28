@@ -13,7 +13,32 @@ const babyFacts = [
   "Dreams of milk and cookies",
   "Thinks their shadow is a friend",
   "Just discovered their paws",
-  "Everything is a new adventure"
+  "Everything is a new adventure",
+  "Just discovered their own feet",
+  "Favorite game is peek-a-boo",
+  "Always carried in a baby sling",
+  "Learning to make grabby hands",
+  "Trying their first solid food",
+  "Just rolled over for the first time",
+  "Starting to teeth",
+  "Loves watching ceiling fans",
+  "Fascinated by their own reflection",
+  "Getting stronger at tummy time",
+  "Starting to babble",
+  "Learning to crawl",
+  "Has a special comfort blanket",
+  "Getting first baby teeth",
+  "Recently discovered their tail exists",
+  "Always reaches for shiny things",
+  "Loves colorful mobiles",
+  "Giggles at everything",
+  "Just started sitting up",
+  "Learning to wave bye-bye",
+  "Loves bath time splashing",
+  "Tries to eat everything",
+  "Making first animal sounds",
+  "Just discovered their ears",
+  "Learning to clap hands"
 ];
 
 const minorFacts = [
@@ -31,7 +56,27 @@ const minorFacts = [
   "Dreams of becoming a pro gamer",
   "Organizes flash mobs at lunch",
   "Started a petition to extend recess",
-  "Writes songs about their crushes"
+  "Writes songs about their crushes",
+  "Runs a successful Minecraft server",
+  "Expert at bottle flipping",
+  "Started a school dance crew",
+  "Makes slime in chemistry class",
+  "Has a secret diary collection",
+  "Trying to start a YouTube channel",
+  "Learning to code games",
+  "Writes fan theories",
+  "Starting a school band",
+  "Collects rare trading cards",
+  "Makes viral dance videos",
+  "Learning digital art",
+  "Started a school club",
+  "Practices parkour",
+  "Expert at video games",
+  "Makes DIY accessories",
+  "Learning an instrument",
+  "Has a personal blog",
+  "Creates animation memes",
+  "Runs a Discord server"
 ];
 
 const youngAdultFacts = [
@@ -49,7 +94,27 @@ const youngAdultFacts = [
   "Professional nap tester",
   "Writes horoscopes for pets",
   "Invents new pizza toppings",
-  "Does stand-up comedy for plants"
+  "Does stand-up comedy for plants",
+  "Living on instant noodles",
+  "Becoming a plant parent",
+  "Learning to cook via YouTube",
+  "Starting a small business",
+  "Mastering the art of budgeting",
+  "Collection of unfinished projects",
+  "Trying new coffee brewing methods",
+  "Building a social media following",
+  "Learning to adult through TikTok",
+  "Starting a fitness journey",
+  "Experimenting with cooking",
+  "Building a streaming setup",
+  "Creating digital content",
+  "Learning investment basics",
+  "Starting a side hustle",
+  "Decorating first apartment",
+  "Building a personal brand",
+  "Learning about self-care",
+  "Starting a podcast",
+  "Exploring new hobbies"
 ];
 
 const adultFacts = [
@@ -67,7 +132,27 @@ const adultFacts = [
   "Certified cloud watching expert",
   "Professional costume designer",
   "Speaks five languages fluently",
-  "Breeds exotic houseplants"
+  "Breeds exotic houseplants",
+  "Growing rare houseplants",
+  "Makes artisanal bread",
+  "Started urban farming",
+  "Collecting vintage wines",
+  "Learning gourmet cooking",
+  "Professional pie taster",
+  "Makes homemade kombucha",
+  "Teaches mindfulness classes",
+  "Started a book club",
+  "Restores vintage furniture",
+  "Creates digital art",
+  "Runs marathons for fun",
+  "Makes handmade pottery",
+  "Practices forest bathing",
+  "Expert coffee roaster",
+  "Designs sustainable homes",
+  "Writes children's books",
+  "Makes natural cosmetics",
+  "Teaches cooking classes",
+  "Cultivates rare orchids"
 ];
 
 const matureFacts = [
@@ -85,7 +170,27 @@ const matureFacts = [
   "Writes music for the wind",
   "Knows secrets of the universe",
   "Teaches birds to sing opera",
-  "Makes maps of imaginary worlds"
+  "Makes maps of imaginary worlds",
+  "Mastered time travel theory",
+  "Speaks to ancient spirits",
+  "Crafts mystical artifacts",
+  "Guards sacred knowledge",
+  "Brews magical potions",
+  "Teaches young wizards",
+  "Creates new dimensions",
+  "Bends reality for fun",
+  "Collects magical artifacts",
+  "Studies forgotten lore",
+  "Makes prophecies come true",
+  "Grows magical gardens",
+  "Speaks to celestial beings",
+  "Creates new spells",
+  "Masters elemental magic",
+  "Writes magical textbooks",
+  "Breeds magical creatures",
+  "Studies ancient runes",
+  "Creates magical portals",
+  "Keeps mystical secrets"
 ];
 
 const ancientFacts = [
@@ -103,7 +208,27 @@ const ancientFacts = [
   "Remembers when magic was common",
   "Keeps time in a pocket watch collection",
   "Has seen civilizations rise and fall",
-  "Writes poems in forgotten languages"
+  "Writes poems in forgotten languages",
+  "Witnessed the birth of stars",
+  "Shapes reality with thoughts",
+  "Created several universes",
+  "Remembers the first light",
+  "Walks between dimensions",
+  "Speaks in cosmic frequencies",
+  "Writes the laws of physics",
+  "Remembers before time began",
+  "Creates new elements",
+  "Shapes planetary orbits",
+  "Crafts new dimensions",
+  "Remembers the void",
+  "Dances with galaxies",
+  "Paints with starlight",
+  "Sings universal harmonies",
+  "Weaves cosmic threads",
+  "Shapes black holes",
+  "Creates new life forms",
+  "Remembers the first song",
+  "Writes cosmic laws"
 ];
 
 const generalFacts = [
