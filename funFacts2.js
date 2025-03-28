@@ -1,4 +1,3 @@
-// Contains the getFunFact function moved from funFacts.js
 const babyFacts = [
   "Just learned to walk yesterday",
   "Favorite toy is a magical rattle",
@@ -455,8 +454,31 @@ const speciesSpecificFacts = {
   ]
 };
 
-export function getFunFact(age, isEvil, speciesGroup) {
+const tomboyFacts = [
+  "Total tomboy - prefers playing in the mud",
+  "Always chosen last for dress-up but first for sports",
+  "Would rather climb trees than attend tea parties",
+  "Proudly keeps bugs in their pockets",
+  "Never met a mud puddle they didn't like",
+  "Expert at keeping up with the boys",
+  "Trades ribbons for skateboard gear",
+  "More interested in wrestling than ballet",
+  "Has a collection of toy cars instead of dolls",
+  "Leads the neighborhood football games",
+  "Known for epic tree climbing skills",
+  "Prefers baseball caps to tiaras",
+  "Champion of schoolyard roughhousing",
+  "Keeps tools in their purse instead of makeup",
+  "Would rather play video games than dress shopping"
+];
+
+export function getFunFact(age, isEvil, speciesGroup, gender) {
   if (isEvil) return evilFacts[Math.floor(Math.random() * evilFacts.length)];
+  
+  // 15% chance of tomboy fact for females
+  if (gender && (gender === "Female" || gender.includes("fem")) && Math.random() < 0.15) {
+    return tomboyFacts[Math.floor(Math.random() * tomboyFacts.length)];
+  }
   
   let ageFacts;
   if (age <= 2) ageFacts = babyFacts;
@@ -477,10 +499,10 @@ export function getFunFact(age, isEvil, speciesGroup) {
     : generalFacts[Math.floor(Math.random() * generalFacts.length)];
 }
 
-export function getMultipleFunFacts(age, isEvil, speciesGroup, count) {
+export function getMultipleFunFacts(age, isEvil, speciesGroup, count, gender) {
   const facts = new Set();
   while (facts.size < count) {
-    facts.add(getFunFact(age, isEvil, speciesGroup));
+    facts.add(getFunFact(age, isEvil, speciesGroup, gender));
   }
   return Array.from(facts);
 }

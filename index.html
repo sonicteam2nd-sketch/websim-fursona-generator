@@ -393,7 +393,7 @@ window.generateFursona = function() {
     }
   }
   const factCount = parseInt(document.getElementById('factCount').value);
-  const funFacts = getMultipleFunFacts(age, isEvilMode, document.getElementById('speciesGroup').value, factCount);
+  const funFacts = getMultipleFunFacts(age, isEvilMode, document.getElementById('speciesGroup').value, factCount, gender);
   const funFactsDiv = document.getElementById('funFacts');
   funFactsDiv.innerHTML = '';
   funFacts.forEach(fact => {
