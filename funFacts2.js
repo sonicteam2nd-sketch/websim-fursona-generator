@@ -341,7 +341,7 @@ const evilFacts = [
   "Warps the fabric of existence"
 ];
 
-const speciesSpecificFacts = {
+export const speciesSpecificFacts = {
   mammals: [
     "Has the fluffiest fur in town",
     "Loves chasing their own tail",
@@ -452,7 +452,7 @@ const speciesSpecificFacts = {
     "Expert at holding breath",
     "Has the most graceful swimming style"
   ]
-];
+};
 
 const tomboyFacts = [
   "Total tomboy - prefers playing in the mud",
