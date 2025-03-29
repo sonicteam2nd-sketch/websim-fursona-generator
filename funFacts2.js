@@ -452,7 +452,7 @@ const speciesSpecificFacts = {
     "Expert at holding breath",
     "Has the most graceful swimming style"
   ]
-};
+];
 
 const tomboyFacts = [
   "Total tomboy - prefers playing in the mud",
@@ -472,12 +472,35 @@ const tomboyFacts = [
   "Would rather play video games than dress shopping"
 ];
 
+const femFacts = [
+  "Loves wearing cute skirts and dresses",
+  "Expert at applying makeup",
+  "Collects pastel-colored accessories",
+  "Known for their graceful movements",
+  "Rocks platform shoes with confidence",
+  "Takes pride in their perfectly styled hair",
+  "Always coordinating cute outfits",
+  "Has the most fabulous nail polish collection",
+  "Teaches others how to be fabulous",
+  "Known for their elegant mannerisms",
+  "Master of the perfect selfie pose",
+  "Has an impressive ribbon collection",
+  "Expert at accessorizing outfits",
+  "Famous for their kawaii fashion sense",
+  "Rocks thigh-high socks like nobody else"
+];
+
 export function getFunFact(age, isEvil, speciesGroup, gender) {
   if (isEvil) return evilFacts[Math.floor(Math.random() * evilFacts.length)];
   
   // 15% chance of tomboy fact for females
   if (gender && (gender === "Female" || gender.includes("fem")) && Math.random() < 0.15) {
     return tomboyFacts[Math.floor(Math.random() * tomboyFacts.length)];
+  }
+
+  // 15% chance of femboy fact for males
+  if (gender && (gender === "Male" || gender.includes("masc")) && Math.random() < 0.15) {
+    return femFacts[Math.floor(Math.random() * femFacts.length)];
   }
   
   let ageFacts;
