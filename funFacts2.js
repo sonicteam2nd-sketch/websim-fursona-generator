@@ -451,6 +451,38 @@ export const speciesSpecificFacts = {
     "Can talk to fish",
     "Expert at holding breath",
     "Has the most graceful swimming style"
+  ],
+  pokemon: [
+    "Knows all Pokemon type matchups by heart",
+    "Can perform their signature move perfectly",
+    "Collects gym badges as a hobby",
+    "Dreams of becoming a Pokemon Champion",
+    "Has a perfect competitive stat spread",
+    "Can mega evolve at will",
+    "Knows their exact base stats",
+    "Has mastered Z-moves",
+    "Can gigantamax whenever they want",
+    "Remembers every Pokemon they've ever battled",
+    "Has a secret rare ability",
+    "Carries their favorite berries everywhere",
+    "Can use moves outside of battle",
+    "Practices contest combinations daily",
+    "Has a perfect IV spread",
+    "Never needs to visit a Pokemon Center",
+    "Can switch forms at will",
+    "Knows moves they shouldn't be able to learn",
+    "Has a shiny variant form",
+    "Remembers their original trainer",
+    "Can communicate with all Pokemon types",
+    "Has their own unique Pokedex entry",
+    "Can travel between Pokemon regions freely",
+    "Knows ancient Pokemon mythology",
+    "Has befriended legendary Pokemon",
+    "Can teach other Pokemon new moves",
+    "Has a secret evolution method",
+    "Carries a mysterious evolutionary stone",
+    "Can understand human language perfectly",
+    "Has appeared in Pokemon contests"
   ]
 };
 

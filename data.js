@@ -4,7 +4,25 @@ export const speciesByGroup = {
   reptiles: ["Snake", "Gecko", "Bearded Dragon", "Monitor Lizard", "Iguana", "Chameleon", "Komodo Dragon", "Skink", "Turtle", "Crocodile", "Alligator", "Python", "Boa Constrictor", "Anaconda", "Viper", "Cobra", "Mamba", "Rattlesnake", "Copperhead", "Cottonmouth", "Coral Snake", "King Snake", "Milk Snake", "Corn Snake", "Ball Python", "Green Tree Python", "Rainbow Boa", "Rosy Boa", "Sand Boa", "Garter Snake", "Water Snake", "Grass Snake", "Black Racer", "Whip Snake", "File Snake", "Sea Snake", "Sea Krait", "Horned Viper", "Death Adder", "Taipan", "Black Mamba", "Green Mamba", "Spitting Cobra", "King Cobra", "Inland Taipan", "Eastern Brown Snake"],
   insects: ["Butterfly", "Moth", "Mantis", "Beetle", "Dragonfly", "Bee", "Ant", "Grasshopper", "Firefly", "Cricket", "Ladybug", "Spider", "Scorpion", "Tarantula", "Jumping Spider", "Crab", "Hermit Crab", "Lobster", "Shrimp", "Horseshoe Crab", "Slug", "Snail", "Garden Snail", "Sea Slug", "Banana Slug", "Stag Beetle", "Hercules Beetle", "Atlas Beetle", "Rhinoceros Beetle", "Goliath Beetle", "Jewel Beetle", "Long-horned Beetle", "Luna Moth", "Atlas Moth", "Cecropia Moth", "Polyphemus Moth", "Emperor Moth", "Ghost Moth", "Rosy Maple Moth", "Praying Mantis", "Orchid Mantis", "Dead Leaf Mantis", "Ghost Mantis", "Flower Mantis", "Shield Mantis", "Giant Asian Mantis", "European Mantis", "Chinese Mantis", "African Mantis", "Jumping Spider", "Peacock Spider", "Wolf Spider", "Orb Weaver", "Black Widow", "Brown Recluse", "Huntsman Spider", "Garden Spider", "Daddy Long Legs", "Trapdoor Spider"],
   mythical: ["Dragon", "Protogen", "Dutch Angel Dragon", "Sergal", "Wyvern", "Eastern Dragon", "Basilisk", "Hydra", "Phoenix", "Unicorn", "Kitsune", "Gryphon", "Chimera", "Manticore", "Pegasus", "Cerberus", "Sphinx", "Minotaur", "Centaur", "Harpy", "Mermaid", "Siren", "Naga", "Kraken", "Leviathan", "Thunderbird", "Roc", "Hippogriff", "Cockatrice", "Amphiptere", "Wyvern", "Lindworm", "Salamander", "Fenrir", "Jormungandr", "Sleipnir", "Kelpie", "Unicorn", "Alicorn", "Nightmare", "Hippocampus", "Peryton", "Quetzalcoatl", "Carbuncle", "Catoblepas", "Kirin", "Qilin", "Longma", "Baku", "Raiju", "Pixiu"],
-  aquatic: ["Shark", "Dolphin", "Orca", "Seal", "Sea Otter", "Octopus", "Manta Ray", "Axolotl", "Sea Dragon", "Narwhal", "Seahorse", "Anglerfish", "Hammerhead Shark", "Great White Shark", "Tiger Shark", "Mako Shark", "Thresher Shark", "Whale Shark", "Basking Shark", "Nurse Shark", "Leopard Shark", "Blue Shark", "Reef Shark", "Goblin Shark", "Wobbegong", "Port Jackson Shark", "Epaulette Shark", "Bamboo Shark", "Carpet Shark", "Horn Shark", "Swell Shark", "Cookie Cutter Shark", "Lanternshark", "Catshark", "Dogfish", "Angel Shark", "Sawshark", "Guitarfish", "Stingray", "Eagle Ray", "Manta Ray", "Devil Ray", "Cownose Ray", "Electric Ray", "Butterfly Ray", "Skate"]
+  aquatic: ["Shark", "Dolphin", "Orca", "Seal", "Sea Otter", "Octopus", "Manta Ray", "Axolotl", "Sea Dragon", "Narwhal", "Seahorse", "Anglerfish", "Hammerhead Shark", "Great White Shark", "Tiger Shark", "Mako Shark", "Thresher Shark", "Whale Shark", "Basking Shark", "Nurse Shark", "Leopard Shark", "Blue Shark", "Reef Shark", "Goblin Shark", "Wobbegong", "Port Jackson Shark", "Epaulette Shark", "Bamboo Shark", "Carpet Shark", "Horn Shark", "Swell Shark", "Cookie Cutter Shark", "Lanternshark", "Catshark", "Dogfish", "Angel Shark", "Sawshark", "Guitarfish", "Stingray", "Eagle Ray", "Manta Ray", "Devil Ray", "Cownose Ray", "Electric Ray", "Butterfly Ray", "Skate"],
+  pokemon: [
+    // Eeveelutions
+    "Eevee", "Vaporeon", "Jolteon", "Flareon", "Espeon", "Umbreon", "Leafeon", "Glaceon", "Sylveon",
+    // Starters
+    "Pikachu", "Charmander", "Bulbasaur", "Squirtle", "Chikorita", "Cyndaquil", "Totodile", 
+    "Treecko", "Torchic", "Mudkip", "Turtwig", "Chimchar", "Piplup", "Snivy", "Tepig", "Oshawott",
+    // Popular Pokemon
+    "Lucario", "Gardevoir", "Zoroark", "Mewtwo", "Charizard", "Greninja", "Blaziken", "Absol",
+    "Ninetales", "Arcanine", "Luxray", "Lycanroc", "Incineroar", "Zeraora", "Cinderace",
+    // Cute Pokemon
+    "Vulpix", "Growlithe", "Rockruff", "Riolu", "Zorua", "Fennekin", "Braixen", "Delphox",
+    "Mew", "Celebi", "Jirachi", "Victini", "Meloetta", "Diancie", "Marshadow", "Magearna",
+    // Dragon Pokemon
+    "Dragonite", "Garchomp", "Salamence", "Rayquaza", "Latios", "Latias", "Reshiram", "Zekrom",
+    // More Favorites
+    "Gengar", "Mimikyu", "Gallade", "Decidueye", "Typhlosion", "Midnight Lycanroc", "Midday Lycanroc",
+    "Dusk Lycanroc", "Umbreon", "Glaceon", "Espeon", "Flareon", "Vaporeon", "Jolteon", "Leafeon"
+  ]
 };
 
 // Names data moved from index.html
